@@ -36,6 +36,7 @@ imágenes y marca propios. No se copia código, imágenes, logo ni texto de la r
 - Fotos reales de Alejo y Lucas (desde el Escritorio, 900 px, sin metadatos) en `public/team/`.
 
 ## Criterios de aceptación
+- El hero ocupa exactamente una pantalla (`h-svh`): el título "Automatizamos lo que te frena" se lee entero sin scrollear en cualquier dispositivo (probado 320×568 a 2560×1440, incluido celular horizontal). Las tarjetas se dimensionan por el alto libre (`container-type: size` + `cqh`) y nunca tapan el título.
 - `pnpm build` y `pnpm lint` sin errores; `/` redirige a `/es` o `/en` según el navegador.
 - Intro: fotos grandes al centro → el panel se encoge centrado a la pestaña del menú → abanico de tarjetas + título.
 - Al scrollear la pestaña se achica y nunca vuelve al estado de intro.

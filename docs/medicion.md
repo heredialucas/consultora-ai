@@ -62,8 +62,27 @@ Las opciones y los puntos están en `src/config/leadForm.ts`. La prioridad suma 
 
 Al enviar:
 - `saveLead` (`src/lib/leads.ts`) valida las respuestas y manda la fila a la Web App de Apps Script de la planilla
-  (`docs/leads-apps-script.gs`), cuya URL va en la variable `LEADS_WEBHOOK_URL` de Vercel. Sin esa variable no se guarda.
+  con la API de Google Sheets y una cuenta de servicio (`src/lib/sheets.ts`). Variables en Vercel:
+  `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY` y, si cambia la planilla, `LEADS_SHEET_ID`.
+  La planilla tiene que estar compartida con el mail de la cuenta de servicio como Editor.
+  Si faltan, usa la Web App de Apps Script de `LEADS_WEBHOOK_URL` (`docs/leads-apps-script.gs`).
+  Cuando una fila no se guarda queda un aviso `[leads]` en los logs de Vercel con el motivo.
 - La persona llega a `/[lang]/gracias`: cada visita ahí es un lead en Vercel Analytics, y tiene un botón para seguir por
   WhatsApp con el resumen de sus respuestas ya escrito (origen `web-formulario`).
 - Con GA4 activo también se envían `lead_start`, `lead_step` (paso, pregunta, respuesta) y `lead_submit` (prioridad),
   para ver en qué pregunta abandonan.
+
+## Cambio: el formulario termina en WhatsApp
+
+- Las 4 preguntas ya no piden nombre ni contacto. El último paso abre WhatsApp con las respuestas escritas
+  (`ref web-formulario`) y guarda la fila en la planilla con Contacto "Por WhatsApp (ver chat)".
+- `/[lang]/gracias` sigue contando cada lead como conversión.
+- Se quitaron los botones "Agendar una llamada" y "Escribinos". El de WhatsApp es verde.
+
+## Formulario de mail (Resend)
+
+- `lib/mail.ts` manda nombre, email y mensaje con Resend. Variables en Vercel:
+  `RESEND_API_KEY` (obligatoria), `CONTACT_FROM` (opcional, por defecto `onboarding@resend.dev`),
+  `CONTACT_TO` (opcional, por defecto el mail de `site.ts`).
+- Con `onboarding@resend.dev` Resend solo manda al mail de la cuenta de Resend. Con dominio propio
+  verificado se cambia `CONTACT_FROM`.

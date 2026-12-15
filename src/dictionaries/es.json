@@ -136,8 +136,8 @@
     "step": "Pregunta {n} de {total}",
     "back": "Atrás",
     "next": "Siguiente",
-    "submit": "Enviar",
-    "sending": "Enviando…",
+    "submit": "Enviar por WhatsApp",
+    "sending": "Abriendo WhatsApp…",
     "error": "No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.",
     "or": "¿Preferís escribirnos directo?",
     "questions": {
@@ -181,13 +181,21 @@
         }
       }
     },
-    "contactQ": "¿Cómo te contactamos?",
-    "name": "Tu nombre",
-    "contact": "WhatsApp o mail",
-    "privacy": "Solo lo usamos para responderte.",
     "thanksTitle": "¡Gracias!",
-    "thanksText": "Ya tenemos tu caso. Te escribimos en menos de un día hábil. Si querés adelantarlo, mandanos un WhatsApp.",
-    "thanksWa": "Seguir por WhatsApp",
-    "waSummary": "Hola, soy {name}. Completé el formulario de la web de Nodo IA: {rubro}, quiero {objetivo}, presupuesto {presupuesto}, {plazo}."
+    "thanksText": "Si no se abrió WhatsApp, tocá el botón: el mensaje ya tiene tus respuestas.",
+    "thanksWa": "Abrir WhatsApp",
+    "waSummary": "Hola, completé el formulario de la web de Nodo IA. Mi negocio: {rubro}. Quiero resolver: {objetivo}. Presupuesto: {presupuesto}. Plazo: {plazo}.",
+    "sendQ": "Listo. Mandanos esto por WhatsApp",
+    "sendText": "Se abre WhatsApp con tus respuestas ya escritas. Solo tenés que enviar el mensaje y te respondemos."
+  },
+  "mail": {
+    "title": "O dejanos un mensaje",
+    "name": "Tu nombre",
+    "email": "Tu email",
+    "message": "Contanos qué necesitás",
+    "submit": "Enviar mensaje",
+    "sending": "Enviando…",
+    "ok": "¡Listo! Te respondemos por mail en menos de un día hábil.",
+    "error": "No se pudo enviar. Probá de nuevo o escribinos por WhatsApp."
   }
 }

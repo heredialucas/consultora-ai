@@ -136,8 +136,8 @@
     "step": "Question {n} of {total}",
     "back": "Back",
     "next": "Next",
-    "submit": "Send",
-    "sending": "Sending…",
+    "submit": "Send on WhatsApp",
+    "sending": "Opening WhatsApp…",
     "error": "It couldn't be sent. Try again or message us on WhatsApp.",
     "or": "Prefer to write to us directly?",
     "questions": {
@@ -181,13 +181,21 @@
         }
       }
     },
-    "contactQ": "How can we reach you?",
-    "name": "Your name",
-    "contact": "WhatsApp or email",
-    "privacy": "We only use it to get back to you.",
     "thanksTitle": "Thank you!",
-    "thanksText": "We have your case. We'll write back within one business day. If you want to speed it up, send us a WhatsApp.",
-    "thanksWa": "Continue on WhatsApp",
-    "waSummary": "Hi, I'm {name}. I filled in the Nodo IA form: {rubro}, I want {objetivo}, budget {presupuesto}, {plazo}."
+    "thanksText": "If WhatsApp didn't open, tap the button: the message already has your answers.",
+    "thanksWa": "Open WhatsApp",
+    "waSummary": "Hi, I filled out the form on the Nodo IA website. My business: {rubro}. I want to solve: {objetivo}. Budget: {presupuesto}. Timing: {plazo}.",
+    "sendQ": "Done. Send this to us on WhatsApp",
+    "sendText": "WhatsApp opens with your answers already written. Just send the message and we'll reply."
+  },
+  "mail": {
+    "title": "Or leave us a message",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Tell us what you need",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "ok": "Done! We'll reply by email within one business day.",
+    "error": "It couldn't be sent. Try again or message us on WhatsApp."
   }
 }

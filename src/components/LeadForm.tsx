@@ -47,7 +47,7 @@ export default function LeadForm() {
   // bloquee), guarda las respuestas en la planilla y lleva a /gracias, que cuenta como conversión.
   const send = () => {
     const a = answers as LeadAnswers
-    const opt = (id: LeadQuestionId) => (dict.questions[id].options as Record<string, string>)[a[id]].toLowerCase()
+    const opt = (id: LeadQuestionId) => (dict.questions[id].options as Record<string, string>)[a[id]]
     const text = dict.waSummary
       .replace("{rubro}", opt("rubro"))
       .replace("{objetivo}", opt("objetivo"))

@@ -15,6 +15,8 @@ export const site = {
   analytics: {
     // Contenedor de Google Tag Manager.
     gtm: "GTM-TPXBN4TQ",
+    // Proyecto de Microsoft Clarity (mapas de calor y grabaciones de sesión).
+    clarity: "ztmeg0upf5",
     // ID de medición de GA4 (G-XXXX). Con él, los eventos de la web llegan a Analytics con todos sus datos
     // sin configurar nada en Tag Manager. Si en cambio ponen la etiqueta de GA4 dentro de Tag Manager, dejarlo vacío
     // para no contar todo dos veces.

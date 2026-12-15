@@ -97,3 +97,9 @@ Al enviar:
      "Google Analytics: evento de GA4" con nombre `{{Event}}` y un activador de evento personalizado con la expresión
      `cta_whatsapp_click|lead_start|lead_step|lead_submit|language_switch|mail_form_submit|mail_form_error|section_view|project_view|service_view|scroll_75`.
      Así los datos de cada evento no viajan solos: hay que mapearlos uno por uno. En este caso dejar `ga4` vacío.
+
+## Microsoft Clarity
+
+- Proyecto `ztmeg0upf5`, en `site.analytics.clarity` (se puede pisar con `NEXT_PUBLIC_CLARITY_ID`).
+- Se carga una vez por página con `next/script` (`afterInteractive`), así no frena la carga.
+- Sirve para ver mapas de calor, hasta dónde bajan y grabaciones de sesiones en clarity.microsoft.com. Los datos tardan unas 2 horas en aparecer.

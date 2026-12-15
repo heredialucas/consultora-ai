@@ -116,7 +116,17 @@
     "title": "¿Hablamos?",
     "lede": "Contanos qué querés automatizar y te proponemos el primer paso.",
     "email": "Escribinos",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "waMessage": "Hola, vengo de la web de Nodo IA y quiero contarles qué quiero automatizar.",
+    "waProject": "Hola, vengo de la web de Nodo IA. Me interesa el proyecto \"{project}\" para mi negocio.",
+    "projectCta": "Quiero algo así",
+    "mailSubject": "Consulta desde la web",
+    "goWhatsapp": "Abriendo WhatsApp…",
+    "goMail": "Abriendo tu mail…",
+    "goFallback": "Si no se abre, tocá acá",
+    "goBack": "Volver a la web",
+    "book": "Agendar una llamada",
+    "goBooking": "Abriendo la agenda…"
   },
   "footer": {
     "rights": "Todos los derechos reservados."

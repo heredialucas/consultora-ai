@@ -36,7 +36,7 @@ export default function Services() {
   )
 
   return (
-    <section id="servicios" className="px-[clamp(12px,3vw,48px)] pb-[16vh] pt-[clamp(96px,16vh,180px)]">
+    <section id="servicios" data-track-view="section" data-track-id="servicios" className="px-[clamp(12px,3vw,48px)] pb-[16vh] pt-[clamp(96px,16vh,180px)]">
       <Reveal className="mx-auto mb-[clamp(48px,8vh,96px)] max-w-6xl text-center">
         <p className="fade-up font-display text-lg uppercase tracking-wide">✦ {dict.eyebrow}</p>
         <h2 className="fade-up mt-3 font-display text-[clamp(3.5rem,11vw,10rem)] uppercase leading-[0.82]" style={{ transitionDelay: "0.08s" }}>
@@ -48,7 +48,7 @@ export default function Services() {
       <ol ref={list} className="mx-auto max-w-6xl">
         {dict.items.map((s, i) => (
           <li key={i} className="svc sticky mb-[6vh] last:mb-0" style={{ top: `calc(clamp(88px, 12vh, 128px) + ${i * 22}px)` }}>
-            <article data-nav-dark={TONES[i % TONES.length].includes("bg-ink") || undefined} className={`svc-card grid min-h-[clamp(300px,52vh,480px)] gap-8 rounded-[clamp(18px,2vw,32px)] p-[clamp(24px,4vw,64px)] md:grid-cols-[1fr_1.4fr] ${TONES[i % TONES.length]}`}>
+            <article data-track-view="service" data-track-id={`servicio-${i + 1}`} data-nav-dark={TONES[i % TONES.length].includes("bg-ink") || undefined} className={`svc-card grid min-h-[clamp(300px,52vh,480px)] gap-8 rounded-[clamp(18px,2vw,32px)] p-[clamp(24px,4vw,64px)] md:grid-cols-[1fr_1.4fr] ${TONES[i % TONES.length]}`}>
               <div className="flex flex-col justify-between gap-6">
                 <span className="font-display text-[clamp(1rem,1.3vw,1.25rem)] uppercase tracking-wide opacity-80">
                   {String(i + 1).padStart(2, "0")} / {String(dict.items.length).padStart(2, "0")}

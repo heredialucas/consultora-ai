@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useState } from "react"
 import { flushSync } from "react-dom"
+import { track } from "@/lib/track"
 import type { Dictionary, Locale } from "./index"
 
 type Ctx = { locale: Locale; dict: Dictionary; switchLocale: () => void }
@@ -14,6 +15,7 @@ export function I18nProvider({ initial, dicts, children }: { initial: Locale; di
 
   const switchLocale = useCallback(() => {
     const next: Locale = locale === "es" ? "en" : "es"
+    track("language_switch", { de: locale, a: next })
     const apply = () => flushSync(() => setLocale(next))
     if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.startViewTransition(apply)

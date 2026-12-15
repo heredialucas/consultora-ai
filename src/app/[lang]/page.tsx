@@ -8,6 +8,7 @@ import ProjectDetails from "@/components/ProjectDetails"
 import Services from "@/components/Services"
 import Contact from "@/components/Contact"
 import Reveals from "@/components/Reveals"
+import { site, siteUrl } from "@/config/site"
 
 async function currentYear() {
   "use cache"
@@ -31,6 +32,23 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </main>
       <Contact year={year} />
       <Reveals />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            name: site.name,
+            url: `${siteUrl}/${lang}`,
+            description: es.meta.description,
+            email: site.contact.email,
+            telephone: `+${site.contact.whatsapp}`,
+            areaServed: "AR",
+            availableLanguage: ["es", "en"],
+            knowsAbout: ["Inteligencia artificial", "Automatización", "Software a medida", "Ventas por WhatsApp"],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
     </I18nProvider>
   )
 }

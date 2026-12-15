@@ -67,3 +67,18 @@ Al enviar:
   WhatsApp con el resumen de sus respuestas ya escrito (origen `web-formulario`).
 - Con GA4 activo también se envían `lead_start`, `lead_step` (paso, pregunta, respuesta) y `lead_submit` (prioridad),
   para ver en qué pregunta abandonan.
+
+## Cambio: el formulario termina en WhatsApp
+
+- Las 4 preguntas ya no piden nombre ni contacto. El último paso abre WhatsApp con las respuestas escritas
+  (`ref web-formulario`) y guarda la fila en la planilla con Contacto "Por WhatsApp (ver chat)".
+- `/[lang]/gracias` sigue contando cada lead como conversión.
+- Se quitaron los botones "Agendar una llamada" y "Escribinos". El de WhatsApp es verde.
+
+## Formulario de mail (Resend)
+
+- `lib/mail.ts` manda nombre, email y mensaje con Resend. Variables en Vercel:
+  `RESEND_API_KEY` (obligatoria), `CONTACT_FROM` (opcional, por defecto `onboarding@resend.dev`),
+  `CONTACT_TO` (opcional, por defecto el mail de `site.ts`).
+- Con `onboarding@resend.dev` Resend solo manda al mail de la cuenta de Resend. Con dominio propio
+  verificado se cambia `CONTACT_FROM`.

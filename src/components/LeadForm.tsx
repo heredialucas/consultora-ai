@@ -20,16 +20,16 @@ function origin() {
   return "directo"
 }
 
-// Una pregunta a la vez: 4 opciones con un toque cada una y al final nombre y contacto.
-// Al enviar guarda el lead en la planilla y lleva a /[lang]/gracias, que cuenta como conversión en Vercel Analytics.
+// Una pregunta a la vez: 4 preguntas de un toque y al final un botón que abre WhatsApp con el resumen.
+// No pide nombre ni contacto: llegan con el chat de WhatsApp.
 export default function LeadForm() {
   const { locale, dict: { lead: dict } } = useI18n()
   const router = useRouter()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Partial<LeadAnswers>>({})
-  const [error, setError] = useState(false)
   const [pending, startTransition] = useTransition()
   const started = useRef(false)
+  const trap = useRef<HTMLInputElement>(null)
   const total = leadQuestions.length + 1
   const question = leadQuestions[step]
 
@@ -43,27 +43,27 @@ export default function LeadForm() {
     setStep((s) => s + 1)
   }
 
-  const submit = (form: FormData) => {
+  // Último paso: abre WhatsApp con el resumen ya escrito (en el mismo click, para que el navegador no lo
+  // bloquee), guarda las respuestas en la planilla y lleva a /gracias, que cuenta como conversión.
+  const send = () => {
     const a = answers as LeadAnswers
-    const nombre = String(form.get("nombre") ?? "").trim()
-    const contacto = String(form.get("contacto") ?? "").trim()
-    setError(false)
+    const opt = (id: LeadQuestionId) => (dict.questions[id].options as Record<string, string>)[a[id]].toLowerCase()
+    const text = dict.waSummary
+      .replace("{rubro}", opt("rubro"))
+      .replace("{objetivo}", opt("objetivo"))
+      .replace("{presupuesto}", opt("presupuesto"))
+      .replace("{plazo}", opt("plazo"))
+    const wa = whatsappHref(text, "web-formulario")
+    // Sin "noopener" en window.open porque así devuelve null siempre y no se puede saber si se bloqueó.
+    const tab = window.open(wa, "_blank")
+    if (tab) tab.opener = null
+    sessionStorage.setItem(LEAD_STORAGE_KEY, JSON.stringify({ wa }))
+    track("lead_submit", { prioridad: leadPriority(a) })
     startTransition(async () => {
-      const res = await saveLead({ ...a, nombre, contacto, origen: origin(), idioma: locale, trampa: String(form.get("empresa_web") ?? "") })
-      if (!res.ok) {
-        setError(true)
-        return
-      }
-      const opt = (id: LeadQuestionId) => (dict.questions[id].options as Record<string, string>)[a[id]].toLowerCase()
-      const text = dict.waSummary
-        .replace("{name}", nombre)
-        .replace("{rubro}", opt("rubro"))
-        .replace("{objetivo}", opt("objetivo"))
-        .replace("{presupuesto}", opt("presupuesto"))
-        .replace("{plazo}", opt("plazo"))
-      sessionStorage.setItem(LEAD_STORAGE_KEY, JSON.stringify({ wa: whatsappHref(text, "web-formulario") }))
-      track("lead_submit", { prioridad: leadPriority(a), guardado: res.saved ? "si" : "no" })
-      router.push(`/${locale}/gracias`)
+      await saveLead({ ...a, origen: origin(), idioma: locale, trampa: trap.current?.value ?? "" }).catch(() => null)
+      // Si el navegador bloqueó la pestaña nueva, se abre WhatsApp en esta.
+      if (!tab) window.location.href = wa
+      else router.push(`/${locale}/gracias`)
     })
   }
 
@@ -101,23 +101,14 @@ export default function LeadForm() {
           </div>
         </fieldset>
       ) : (
-        <form action={submit} className="mt-8 flex flex-col gap-4">
-          <p className="font-display text-[clamp(2rem,5vw,3rem)] uppercase leading-none">{dict.contactQ}</p>
-          <label className="flex flex-col gap-2 text-sm text-ink/70">
-            {dict.name}
-            <input name="nombre" required maxLength={80} autoComplete="name" className="rounded-2xl border border-ink/20 bg-transparent px-5 py-4 text-base text-ink outline-none focus:border-ink" />
-          </label>
-          <label className="flex flex-col gap-2 text-sm text-ink/70">
-            {dict.contact}
-            <input name="contacto" required minLength={6} maxLength={120} autoComplete="tel" className="rounded-2xl border border-ink/20 bg-transparent px-5 py-4 text-base text-ink outline-none focus:border-ink" />
-          </label>
-          <input name="empresa_web" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-          <button type="submit" disabled={pending} className="mt-2 rounded-full bg-ink px-8 py-4 text-sm uppercase tracking-[0.2em] text-paper transition-opacity hover:opacity-80 disabled:opacity-50">
+        <div className="mt-8 flex flex-col gap-4">
+          <p className="font-display text-[clamp(2rem,5vw,3rem)] uppercase leading-none">{dict.sendQ}</p>
+          <p className="text-base text-ink/70">{dict.sendText}</p>
+          <input ref={trap} name="empresa_web" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+          <button type="button" onClick={send} disabled={pending} className="mt-2 rounded-full bg-[#25D366] px-8 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#0b2e17] transition-opacity hover:opacity-85 disabled:opacity-50">
             {pending ? dict.sending : dict.submit}
           </button>
-          <p className="text-xs text-ink/50">{dict.privacy}</p>
-          {error && <p role="alert" className="text-sm text-red-700">{dict.error}</p>}
-        </form>
+        </div>
       )}
     </div>
   )

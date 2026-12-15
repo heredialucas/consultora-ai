@@ -9,7 +9,7 @@ export type LeadResult = { ok: boolean; saved: boolean }
 
 const clip = (s: unknown, max: number) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, max)
 
-// Guarda el lead en la planilla "Nodo IA · Leads" con la API de Google Sheets y una cuenta de servicio
+// Guarda el lead en la planilla de leads ("Nodo IA · Leads" en Drive) con la API de Google Sheets y una cuenta de servicio
 // (ver src/lib/sheets.ts). Si esas variables faltan y está LEADS_WEBHOOK_URL, usa la Web App de Apps Script.
 // La persona termina en WhatsApp con el resumen: el nombre y el número llegan con el chat, así que acá
 // solo se guardan las respuestas para tener la cuenta y la prioridad. Sin la variable igual funciona, pero no se guarda.

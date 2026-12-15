@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Nodo IA — Consultora de inteligencia artificial",
+    "title": "Alejo & Lucas — Consultora de inteligencia artificial",
     "description": "Automatizaciones con IA y software a medida para que tu negocio venda y opere mejor."
   },
   "nav": {
@@ -117,8 +117,8 @@
     "lede": "Contanos qué querés automatizar y te proponemos el primer paso.",
     "email": "Escribinos",
     "whatsapp": "WhatsApp",
-    "waMessage": "Hola, equipo de Nodo IA.\nLes escribo desde su web. Me gustaría contarles qué quiero automatizar en mi negocio y ver cómo pueden ayudarme.",
-    "waProject": "Hola, equipo de Nodo IA.\nVi en su web el proyecto *{project}* y me interesa algo similar para mi negocio. ¿Podemos conversar?",
+    "waMessage": "Hola, Alejo y Lucas.\nLes escribo desde su web. Me gustaría contarles qué quiero automatizar en mi negocio y ver cómo pueden ayudarme.",
+    "waProject": "Hola, Alejo y Lucas.\nVi en su web el proyecto *{project}* y me interesa algo similar para mi negocio. ¿Podemos conversar?",
     "projectCta": "Quiero algo así",
     "mailSubject": "Consulta desde la web",
     "goWhatsapp": "Abriendo WhatsApp…",
@@ -184,7 +184,7 @@
     "thanksTitle": "¡Gracias!",
     "thanksText": "Si no se abrió WhatsApp, tocá el botón: el mensaje ya tiene tus respuestas.",
     "thanksWa": "Abrir WhatsApp",
-    "waSummary": "Hola, equipo de Nodo IA.\nCompleté el formulario de su web y me gustaría recibir una propuesta para mi negocio.\n\n*Rubro:* {rubro}\n*Quiero resolver:* {objetivo}\n*Presupuesto:* {presupuesto}\n*Plazo:* {plazo}\n\n¿Cuándo podemos coordinar una charla?",
+    "waSummary": "Hola, Alejo y Lucas.\nCompleté el formulario de su web y me gustaría recibir una propuesta para mi negocio.\n\n*Rubro:* {rubro}\n*Quiero resolver:* {objetivo}\n*Presupuesto:* {presupuesto}\n*Plazo:* {plazo}\n\n¿Cuándo podemos coordinar una charla?",
     "sendQ": "Listo. Mandanos esto por WhatsApp",
     "sendText": "Se abre WhatsApp con tus respuestas ya escritas. Solo tenés que enviar el mensaje y te respondemos."
   },

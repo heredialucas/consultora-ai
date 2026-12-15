@@ -40,6 +40,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             "@type": "ProfessionalService",
             name: site.name,
             url: `${siteUrl}/${lang}`,
+            logo: `${siteUrl}/brand/icon-512.png`,
+            image: `${siteUrl}/brand/icon-512.png`,
             description: es.meta.description,
             email: site.contact.email,
             telephone: `+${site.contact.whatsapp}`,

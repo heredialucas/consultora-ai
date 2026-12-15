@@ -9,7 +9,7 @@ export const site = {
     // Número en formato internacional sin "+" ni espacios (54 9 + característica + número). Vacío = se oculta el botón.
     whatsapp: "5493816483196",
     // Link público de la agenda de citas de Google Calendar. Vacío = no se muestra el botón "Agendar".
-    booking: "",
+    booking: "https://calendar.app.google/Sgaa9uMCo7ihRjBRA",
   },
 } as const
 

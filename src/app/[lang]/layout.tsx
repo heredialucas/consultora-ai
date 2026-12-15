@@ -6,16 +6,17 @@ import SmoothScroll from "@/components/SmoothScroll"
 import Cursor from "@/components/Cursor"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { GoogleAnalytics } from "@next/third-parties/google"
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google"
 import Tracking from "@/components/Tracking"
-import { siteUrl } from "@/config/site"
+import { site, siteUrl } from "@/config/site"
 import "../globals.css"
 
 const bebas = Bebas_Neue({ subsets: ["latin"], weight: "400", variable: "--font-bebas" })
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
-// ID de GA4 (G-XXXX). Sin la variable no se carga Google Analytics.
-const gaId = process.env.NEXT_PUBLIC_GA_ID
+// Google Tag Manager y GA4: los IDs salen de site.analytics; una variable de Vercel los puede pisar.
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID || site.analytics.gtm
+const gaId = process.env.NEXT_PUBLIC_GA_ID || site.analytics.ga4
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }))
@@ -39,6 +40,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound()
   return (
     <html lang={lang} className={`${bebas.variable} ${inter.variable} is-loading`}>
+      {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body>
         <SmoothScroll>{children}</SmoothScroll>
         <Cursor />

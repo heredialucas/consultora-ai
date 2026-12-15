@@ -7,6 +7,7 @@ import Manifesto from "@/components/Manifesto"
 import ProjectDetails from "@/components/ProjectDetails"
 import Services from "@/components/Services"
 import Contact from "@/components/Contact"
+import Reveals from "@/components/Reveals"
 
 async function currentYear() {
   "use cache"
@@ -29,6 +30,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Services />
       </main>
       <Contact year={year} />
+      <Reveals />
     </I18nProvider>
   )
 }

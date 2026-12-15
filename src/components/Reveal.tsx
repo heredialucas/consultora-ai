@@ -1,13 +1,4 @@
-"use client"
-
-import { useInView } from "@/hooks/useInView"
-
-/** Agrega `is-inview` al entrar en pantalla para disparar las transiciones CSS de sus hijos. */
+/** Marca un bloque para revelar sus `.fade-up` al entrar en pantalla (lo activa <Reveals />). */
 export default function Reveal({ children, className = "", as: Tag = "div" }: { children: React.ReactNode; className?: string; as?: "div" | "section" | "article" }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.25)
-  return (
-    <Tag ref={ref} className={`${className} ${inView ? "is-inview" : ""}`}>
-      {children}
-    </Tag>
-  )
+  return <Tag className={`reveal ${className}`}>{children}</Tag>
 }

@@ -48,7 +48,7 @@ export default function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? nav.close : nav.menu}
-        className="burger fade-up on-ready fixed right-[clamp(16px,2.5vw,36px)] top-6 z-[80] grid size-10 place-items-center text-paper mix-blend-difference sm:hidden"
+        className="burger nav-item fade-up on-ready fixed right-[clamp(16px,2.5vw,36px)] top-6 z-[80] grid size-10 place-items-center sm:hidden"
       >
         <span aria-hidden className="burger-lines" />
       </button>

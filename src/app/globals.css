@@ -127,8 +127,22 @@ html.is-ready .fade-up.on-ready,
 }
 
 /* ---------- Tarjetas en abanico (mecánica de la referencia) ---------- */
+.hero-stage {
+  container-type: size;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+/* Ancho de tarjeta limitado también por el alto del escenario (cqh): el abanico
+   (central escalada 1.15 + laterales giradas, con sus esquinas) mide ~1.85 anchos de alto. */
 .cards {
-  --card-w: clamp(118px, 17vw, 270px);
+  --card-w: min(26vw, 270px, 100cqh / 1.9);
+  /* las laterales giran y se desplazan sobre su eje inclinado, así que bajan ~0.28 anchos:
+     se sube el grupo la mitad para que quede centrado */
+  top: calc(var(--card-w) * -0.14);
   --spread: 70%;
   position: relative;
   width: var(--card-w);
@@ -179,7 +193,9 @@ html.is-ready .card--right {
    WhatsApp arriba (al frente), DG al medio a la izquierda, nutri abajo a la derecha. */
 @media (max-width: 767px) {
   .cards {
-    --card-w: min(50vw, 230px);
+    /* la cascada mide ~3.2 anchos de alto (3 tarjetas solapadas + giro) */
+    --card-w: min(50vw, 230px, 100cqh / 3.2);
+    top: 0;
     --step: 0.64;
     /* reserva el alto que ocupan la tarjeta de arriba y la de abajo */
     margin-block: calc(var(--card-w) * 770 / 580 * var(--step));

@@ -6,6 +6,7 @@ import { useLenis } from "lenis/react"
 import { team } from "@/config/team"
 import { gsap, useGSAP } from "@/lib/gsap"
 import { useI18n } from "@/dictionaries/provider"
+import MobileMenu from "./MobileMenu"
 
 const PROPS = ["top", "left", "width", "height", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "columnGap", "borderBottomLeftRadius", "borderBottomRightRadius"] as const
 
@@ -85,9 +86,11 @@ export default function Header() {
         </div>
         <div className="flex gap-6">
           <a href="#contacto" className={`${link} hidden sm:inline`}>{dict.contact}</a>
-          <button type="button" onClick={switchLocale} className={`${link} uppercase`}>{dict.switch}</button>
+          <button type="button" onClick={switchLocale} className={`${link} hidden uppercase sm:inline`}>{dict.switch}</button>
         </div>
       </nav>
+
+      <MobileMenu />
 
       <a ref={panel} href="#inicio" aria-label={dict.home} className="duo is-intro">
         {team.map((m) => (

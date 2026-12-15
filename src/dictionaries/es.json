@@ -8,7 +8,11 @@
     "services": "Servicios",
     "contact": "Contacto",
     "switch": "EN",
-    "home": "Inicio"
+    "home": "Inicio",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "language": "Idioma",
+    "write": "Escribinos"
   },
   "hero": {
     "sideLeft": "Alejo\n& Lucas",
@@ -22,8 +26,7 @@
   "projects": {
     "eyebrow": "Lo que ya construimos",
     "title": "Proyectos",
-    "lede": "Tres soluciones reales. En el centro, la que estamos llevando a cada negocio.",
-    "inDevelopment": "En desarrollo",
+    "lede": "Tres soluciones reales, funcionando y listas para tu negocio.",
     "items": {
       "dg-autopartes": {
         "tag": "Automatización operativa",

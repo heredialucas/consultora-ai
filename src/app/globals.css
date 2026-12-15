@@ -175,6 +175,32 @@ html.is-ready .card--right {
   }
 }
 
+/* Mobile: en vez del abanico, cascada vertical para que se lean las tres.
+   WhatsApp arriba (al frente), DG al medio a la izquierda, nutri abajo a la derecha. */
+@media (max-width: 767px) {
+  .cards {
+    --card-w: min(50vw, 230px);
+    --step: 0.64;
+    /* reserva el alto que ocupan la tarjeta de arriba y la de abajo */
+    margin-block: calc(var(--card-w) * 770 / 580 * var(--step));
+  }
+  .card--left {
+    z-index: 2;
+  }
+  .card--right {
+    z-index: 1;
+  }
+  html.is-ready .card--center {
+    transform: translate3d(22%, -64%, 0) rotate(3deg);
+  }
+  html.is-ready .card--left {
+    transform: translate3d(-30%, 0, 0) rotate(-6deg);
+  }
+  html.is-ready .card--right {
+    transform: translate3d(26%, 64%, 0) rotate(5deg);
+  }
+}
+
 /* ---------- Marco de video (pantalla oscura + barra de progreso) ---------- */
 .video-frame {
   --bezel: clamp(4px, 0.45vw, 7px);
@@ -238,6 +264,68 @@ html.is-ready .card--right {
   width: min(100%, calc(var(--stage-h) * 3 / 4.12));
   aspect-ratio: 3 / 4.12;
   top: calc(50svh - var(--stage-h) / 2 + 24px);
+}
+
+/* ---------- Menú mobile ---------- */
+.burger-lines {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 2px;
+}
+.burger-lines::before,
+.burger-lines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease-expo);
+}
+.burger-lines::before {
+  transform: translateY(-4px);
+}
+.burger-lines::after {
+  transform: translateY(4px);
+}
+.menu-open .burger-lines::before {
+  transform: rotate(45deg);
+}
+.menu-open .burger-lines::after {
+  transform: rotate(-45deg);
+}
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  padding-top: 96px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.8s var(--ease-expo),
+    visibility 0s 0.8s;
+}
+.menu-open .mobile-menu {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.8s var(--ease-expo);
+}
+.mobile-menu .menu-item {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity 0.5s var(--ease-expo),
+    transform 0.8s var(--ease-expo);
+}
+.menu-open .mobile-menu .menu-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--d, 0s);
 }
 
 /* ---------- Cursor ---------- */

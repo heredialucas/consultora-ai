@@ -20,10 +20,7 @@ export default function ProjectCards({ dict, cursor }: { dict: Dictionary["proje
             style={{ transitionDelay: `${0.15 + i * 0.08}s` }}
           >
             <ProjectVideo src={p.video} poster={p.poster} accent={p.accent} />
-            <span className="sr-only">
-              {item.title}
-              {p.inDevelopment && ` (${dict.inDevelopment})`}
-            </span>
+            <span className="sr-only">{item.title}</span>
           </a>
         )
       })}

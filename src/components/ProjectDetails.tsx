@@ -100,7 +100,6 @@ export default function ProjectDetails() {
                   <p className="fade-up flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.3em] text-ink/70">
                     <span aria-hidden className="size-2 rounded-full" style={{ background: p.accent }} />
                     {item.tag}
-                    {p.inDevelopment && <span className="whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-paper">{dict.inDevelopment}</span>}
                   </p>
                   <h3 className="fade-up mt-4 font-display text-[clamp(2.6rem,5vw,4.75rem)] uppercase leading-[0.9]" style={{ transitionDelay: "0.06s" }}>{item.title}</h3>
                   <p className="fade-up mt-5 text-lg text-ink/75" style={{ transitionDelay: "0.12s" }}>{item.summary}</p>

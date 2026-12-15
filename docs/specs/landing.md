@@ -25,7 +25,9 @@ imágenes y marca propios. No se copia código, imágenes, logo ni texto de la r
 - Menú con `mix-blend-difference` para leerse sobre cualquier fondo.
 - Idioma: ambos diccionarios en el cliente (`I18nProvider`), cambio sin recarga con View Transitions + `history.replaceState`.
 - Cursor: punto sin latencia (`quickSetter`), burbuja `quickTo` 0.18 s, sin estado de React ni mix-blend. Lenis `lerp: 0.14`.
-- Tarjeta central = WhatsApp (destacada, escala 1.15, z-index superior, badge "En desarrollo"). Sin métricas ni clientes inventados.
+- Tarjeta central = WhatsApp (destacada, escala 1.15, z-index superior). Se presenta como producto terminado y listo (sin badge "En desarrollo"). Sin métricas ni clientes inventados.
+- Mobile (<768 px): en vez del abanico, cascada vertical: WhatsApp arriba al frente, DG al medio a la izquierda, nutri abajo a la derecha.
+- Mobile (<640 px): menú hamburguesa en el lugar del idioma; panel negro a pantalla completa con cortina, links grandes, selector ES/EN y email. Esc cierra; Lenis se detiene mientras está abierto.
 - Marca, dominio y contacto son placeholders en `src/config/site.ts`.
 - Proyectos con video: un loop mudo de 8 s, 3:4, por proyecto, hecho con HyperFrames en `videos/{dg,whatsapp,nutri}/index.html`. Recrean la UI real de cada sistema (colores, menús y textos tomados del código) con datos de demo. Estructura: portada → toma 1 → toma 2 → portada, así el loop no se corta. Se exportan a 720×960, H.264 CRF 26, `+faststart`, sin audio (~140 KB c/u) más un póster (`public/videos/*.jpg`).
 - `ProjectVideo`: marco oscuro tipo pantalla + barra fina de progreso del loop en el color del proyecto; video `object-contain` sin escalar (nunca recorta texto). Solo reproduce si está en pantalla (y activo, en la vitrina); con reduced motion queda el póster.

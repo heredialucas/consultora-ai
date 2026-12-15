@@ -8,7 +8,11 @@
     "services": "Services",
     "contact": "Contact",
     "switch": "ES",
-    "home": "Home"
+    "home": "Home",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "write": "Write to us"
   },
   "hero": {
     "sideLeft": "Alejo\n& Lucas",
@@ -22,8 +26,7 @@
   "projects": {
     "eyebrow": "What we've built",
     "title": "Projects",
-    "lede": "Three real solutions. In the center, the one we're bringing to every business.",
-    "inDevelopment": "In development",
+    "lede": "Three real solutions, up and running for your business.",
     "items": {
       "dg-autopartes": {
         "tag": "Operations automation",

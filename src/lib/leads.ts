@@ -51,8 +51,13 @@ export async function saveLead(input: LeadInput): Promise<LeadResult> {
       signal: AbortSignal.timeout(8000),
     })
     const data = (await res.json().catch(() => null)) as { ok?: boolean } | null
-    return { ok: true, saved: Boolean(res.ok && data?.ok) }
-  } catch {
+    const saved = Boolean(res.ok && data?.ok)
+    // Si la Web App no está abierta a "Cualquier persona", Google responde con su página de inicio de sesión
+    // (no JSON) y la fila no se guarda. Este aviso queda en los logs de Vercel para verlo enseguida.
+    if (!saved) console.warn("[leads] La planilla no guardó el lead", { status: res.status, url: res.url.split("?")[0], json: data !== null })
+    return { ok: true, saved }
+  } catch (err) {
+    console.warn("[leads] No se pudo llamar a la planilla", err instanceof Error ? err.message : err)
     return { ok: true, saved: false }
   }
 }

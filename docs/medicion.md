@@ -23,7 +23,7 @@ En GA4: Administrar → Eventos → marcar `cta_whatsapp_click` (y `booking_clic
 
 ## WhatsApp
 
-Cada botón abre WhatsApp con un mensaje escrito que termina con un código de origen:
+Cada botón abre WhatsApp con un mensaje escrito que termina con una línea "Ref:" con el origen:
 `web-contacto`, `web-menu`, `web-proyecto-<id>`. Anotarlo en la planilla de contactos.
 
 ## UTM

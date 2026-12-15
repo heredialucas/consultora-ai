@@ -86,3 +86,14 @@ Al enviar:
   `CONTACT_TO` (opcional, por defecto el mail de `site.ts`).
 - Con `onboarding@resend.dev` Resend solo manda al mail de la cuenta de Resend. Con dominio propio
   verificado se cambia `CONTACT_FROM`.
+
+## Google Tag Manager y GA4
+
+- Tag Manager (`GTM-TPXBN4TQ`) se carga una vez en todas las páginas desde `site.analytics.gtm`.
+- Cada evento de la web se manda al `dataLayer` como `{ event: nombre, ...datos }`.
+- Para ver datos en Google Analytics hace falta el ID de medición de GA4 (`G-XXXX`). Hay dos caminos, usar uno solo:
+  1. Recomendado: poner el `G-XXXX` en `site.analytics.ga4`. Los eventos llegan con todos sus datos sin tocar Tag Manager.
+  2. En Tag Manager: etiqueta "Etiqueta de Google" con el `G-XXXX` en Todas las páginas, más una etiqueta
+     "Google Analytics: evento de GA4" con nombre `{{Event}}` y un activador de evento personalizado con la expresión
+     `cta_whatsapp_click|lead_start|lead_step|lead_submit|language_switch|mail_form_submit|mail_form_error|section_view|project_view|service_view|scroll_75`.
+     Así los datos de cada evento no viajan solos: hay que mapearlos uno por uno. En este caso dejar `ga4` vacío.

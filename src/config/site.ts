@@ -2,7 +2,7 @@
 export const site = {
   name: "Nodo IA",
   shortName: "NODO",
-  // Hasta tener dominio propio se usa el de Vercel (metadataBase, hreflang, sitemap y robots salen de acá).
+  // metadataBase, hreflang, sitemap y robots salen de acá.
   domain: "alejorojas.com",
   contact: {
     email: "hlucasdev@gmail.com",
@@ -10,6 +10,15 @@ export const site = {
     whatsapp: "5493816483196",
     // Link público de la agenda de citas de Google Calendar. Vacío = no se muestra el botón "Agendar".
     booking: "",
+  },
+  // IDs públicos de Google (van igual en el HTML de la página). Vacío = no se carga.
+  analytics: {
+    // Contenedor de Google Tag Manager.
+    gtm: "GTM-TPXBN4TQ",
+    // ID de medición de GA4 (G-XXXX). Con él, los eventos de la web llegan a Analytics con todos sus datos
+    // sin configurar nada en Tag Manager. Si en cambio ponen la etiqueta de GA4 dentro de Tag Manager, dejarlo vacío
+    // para no contar todo dos veces.
+    ga4: "",
   },
 } as const
 

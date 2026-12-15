@@ -2,11 +2,11 @@
 
 import { site } from "@/config/site"
 import { useI18n } from "@/dictionaries/provider"
-import { mailHref, whatsappHref } from "@/lib/contact"
+import { goHref } from "@/lib/contact"
 import { track } from "@/lib/track"
 
 export default function Contact({ year }: { year: number }) {
-  const { contact: dict, footer } = useI18n().dict
+  const { locale, dict: { contact: dict, footer } } = useI18n()
   const btn = "rounded-full border border-ink/30 px-8 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-ink hover:text-paper"
 
   return (
@@ -17,7 +17,7 @@ export default function Contact({ year }: { year: number }) {
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           {site.contact.whatsapp && (
             <a
-              href={whatsappHref(dict.waMessage, "web-contacto")}
+              href={goHref(locale, "whatsapp-contacto")}
               target="_blank"
               rel="noopener"
               onClick={() => track("cta_whatsapp_click", { ubicacion: "contacto" })}
@@ -26,7 +26,7 @@ export default function Contact({ year }: { year: number }) {
               {dict.whatsapp}
             </a>
           )}
-          <a href={mailHref(dict.mailSubject)} onClick={() => track("cta_email_click", { ubicacion: "contacto" })} className={btn}>
+          <a href={goHref(locale, "mail-contacto")} onClick={() => track("cta_email_click", { ubicacion: "contacto" })} className={btn}>
             {dict.email}
           </a>
         </div>

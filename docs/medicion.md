@@ -30,3 +30,19 @@ Cada botón abre WhatsApp con un mensaje escrito que termina con un código de o
 
 Minúsculas y guiones. `utm_source`: instagram, linkedin, whatsapp, email, google, referido.
 `utm_medium`: social, dm, cpc, email, referral. `utm_campaign`: aaaa-mm_tema.
+
+## Clicks medidos sin GA4
+
+Los botones de WhatsApp y mail no van directo a wa.me o mailto: pasan por `/[lang]/ir/[destino]`
+(por ejemplo `/es/ir/whatsapp-proyecto-dg-autopartes`). Esa página registra una visita en Vercel
+Web Analytics, que es gratis en Hobby, y enseguida abre el destino. En el panel de Analytics, la
+lista de páginas muestra cuántos clicks tuvo cada botón. Los eventos propios (`track`) de Vercel
+son de los planes pagos, por eso no se usan. GA4 queda opcional: solo se carga si existe
+`NEXT_PUBLIC_GA_ID`.
+
+| Página | Botón |
+|---|---|
+| /es/ir/whatsapp-contacto | WhatsApp al pie |
+| /es/ir/whatsapp-menu | WhatsApp del menú |
+| /es/ir/whatsapp-proyecto-<id> | "Quiero algo así" de cada proyecto |
+| /es/ir/mail-contacto, /es/ir/mail-menu | Mail |

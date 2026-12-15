@@ -4,7 +4,7 @@ import { memo, useRef, useState } from "react"
 import { projects } from "@/config/projects"
 import { useI18n } from "@/dictionaries/provider"
 import { site } from "@/config/site"
-import { whatsappHref } from "@/lib/contact"
+import { goHref } from "@/lib/contact"
 import { track } from "@/lib/track"
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import ProjectVideo from "./ProjectVideo"
@@ -19,7 +19,7 @@ const pad = (n: number) => String(n).padStart(2, "0")
 // la GPU, a diferencia de clip-path, que repintaba el video en cada frame.
 // Mobile: cada proyecto con su video, que se endereza y crece al entrar en pantalla.
 export default function ProjectDetails() {
-  const { projects: dict, contact } = useI18n().dict
+  const { locale, dict: { projects: dict, contact } } = useI18n()
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
 
@@ -96,7 +96,7 @@ export default function ProjectDetails() {
         </div>
 
         {/* Textos: componente memoizado, cambiar de proyecto activo no los re-renderiza */}
-        <ProjectTexts dict={dict} contact={contact} />
+        <ProjectTexts dict={dict} contact={contact} locale={locale} />
       </div>
     </section>
   )
@@ -105,7 +105,7 @@ export default function ProjectDetails() {
 type ProjectsDict = ReturnType<typeof useI18n>["dict"]["projects"]
 type ContactDict = ReturnType<typeof useI18n>["dict"]["contact"]
 
-const ProjectTexts = memo(function ProjectTexts({ dict, contact }: { dict: ProjectsDict; contact: ContactDict }) {
+const ProjectTexts = memo(function ProjectTexts({ dict, contact, locale }: { dict: ProjectsDict; contact: ContactDict; locale: string }) {
   return (
     <div>
       {ordered.map((p, i) => {
@@ -135,7 +135,7 @@ const ProjectTexts = memo(function ProjectTexts({ dict, contact }: { dict: Proje
               </ul>
               {site.contact.whatsapp && (
                 <a
-                  href={whatsappHref(contact.waProject.replace("{project}", item.title), `web-proyecto-${p.id}`)}
+                  href={goHref(locale, `whatsapp-proyecto-${p.id}`)}
                   target="_blank"
                   rel="noopener"
                   onClick={() => track("cta_whatsapp_click", { ubicacion: "proyecto", proyecto: p.id })}

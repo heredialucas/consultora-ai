@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useLenis } from "lenis/react"
 import { site } from "@/config/site"
 import { useI18n } from "@/dictionaries/provider"
-import { mailHref, whatsappHref } from "@/lib/contact"
+import { goHref } from "@/lib/contact"
 import { track } from "@/lib/track"
 
 // Menú hamburguesa (solo < sm). Tiene su propio estado para no re-renderizar el Header,
@@ -85,7 +85,7 @@ export default function MobileMenu() {
             <p className="text-xs uppercase tracking-[0.25em] text-paper/60">{nav.write}</p>
             {site.contact.whatsapp && (
               <a
-                href={whatsappHref(contact.waMessage, "web-menu")}
+                href={goHref(locale, "whatsapp-menu")}
                 target="_blank"
                 rel="noopener"
                 onClick={() => track("cta_whatsapp_click", { ubicacion: "menu" })}
@@ -94,7 +94,7 @@ export default function MobileMenu() {
                 {contact.whatsapp}
               </a>
             )}
-            <a href={mailHref(contact.mailSubject)} onClick={() => track("cta_email_click", { ubicacion: "menu" })} className="mt-1 block text-sm underline-offset-4 hover:underline">{site.contact.email}</a>
+            <a href={goHref(locale, "mail-menu")} onClick={() => track("cta_email_click", { ubicacion: "menu" })} className="mt-1 block text-sm underline-offset-4 hover:underline">{site.contact.email}</a>
           </div>
         </div>
       </div>

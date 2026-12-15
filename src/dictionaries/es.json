@@ -120,7 +120,11 @@
     "waMessage": "Hola, vengo de la web de Nodo IA y quiero contarles qué quiero automatizar.",
     "waProject": "Hola, vengo de la web de Nodo IA. Me interesa el proyecto \"{project}\" para mi negocio.",
     "projectCta": "Quiero algo así",
-    "mailSubject": "Consulta desde la web"
+    "mailSubject": "Consulta desde la web",
+    "goWhatsapp": "Abriendo WhatsApp…",
+    "goMail": "Abriendo tu mail…",
+    "goFallback": "Si no se abre, tocá acá",
+    "goBack": "Volver a la web"
   },
   "footer": {
     "rights": "Todos los derechos reservados."

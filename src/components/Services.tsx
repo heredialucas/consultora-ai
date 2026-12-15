@@ -48,7 +48,7 @@ export default function Services() {
       <ol ref={list} className="mx-auto max-w-6xl">
         {dict.items.map((s, i) => (
           <li key={i} className="svc sticky mb-[6vh] last:mb-0" style={{ top: `calc(clamp(88px, 12vh, 128px) + ${i * 22}px)` }}>
-            <article className={`svc-card grid min-h-[clamp(300px,52vh,480px)] gap-8 rounded-[clamp(18px,2vw,32px)] p-[clamp(24px,4vw,64px)] will-change-transform md:grid-cols-[1fr_1.4fr] ${TONES[i % TONES.length]}`}>
+            <article data-nav-dark={TONES[i % TONES.length].includes("bg-ink") || undefined} className={`svc-card grid min-h-[clamp(300px,52vh,480px)] gap-8 rounded-[clamp(18px,2vw,32px)] p-[clamp(24px,4vw,64px)] md:grid-cols-[1fr_1.4fr] ${TONES[i % TONES.length]}`}>
               <div className="flex flex-col justify-between gap-6">
                 <span className="font-display text-[clamp(1rem,1.3vw,1.25rem)] uppercase tracking-wide opacity-80">
                   {String(i + 1).padStart(2, "0")} / {String(dict.items.length).padStart(2, "0")}

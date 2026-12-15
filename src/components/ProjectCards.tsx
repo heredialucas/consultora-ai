@@ -19,7 +19,7 @@ export default function ProjectCards({ dict, cursor }: { dict: Dictionary["proje
             className={`card ${positions[i]} block rounded-[clamp(10px,1.2vw,18px)] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]`}
             style={{ transitionDelay: `${0.15 + i * 0.08}s` }}
           >
-            <ProjectVideo src={p.video} poster={p.poster} accent={p.accent} />
+            <ProjectVideo src={p.video} poster={p.poster} accent={p.accent} waitIntro />
             <span className="sr-only">{item.title}</span>
           </a>
         )

@@ -71,6 +71,8 @@ html.is-ready .fade-up.on-ready,
   display: flex;
   background: var(--color-ink);
   overflow: hidden;
+  /* Aísla el layout/paint de la pestaña: animar su tamaño no recalcula el resto de la página. */
+  contain: strict;
 }
 @media (min-width: 768px) {
   .duo {
@@ -111,14 +113,28 @@ html.is-ready .fade-up.on-ready,
   position: absolute;
   inset: 0;
 }
+/* El duotono viene horneado en el JPG (scripts/bake-team.mjs): sin filter ni mix-blend en runtime. */
 .duo-img img {
   object-position: 50% 25%;
-  filter: grayscale(1) contrast(1.2);
 }
-.duo-tint {
-  position: absolute;
-  inset: 0;
-  mix-blend-mode: multiply;
+
+/* ---------- Color del menú fijo ---------- */
+/* Tinta sobre fondo claro; papel sobre superficies oscuras (Header.tsx) o con el menú mobile abierto. */
+.nav-item {
+  color: var(--color-ink);
+  transition:
+    color 0.3s ease,
+    opacity 0.15s ease;
+}
+.burger.nav-item {
+  transition:
+    opacity 1.2s var(--ease-expo),
+    transform 1.6s var(--ease-expo),
+    color 0.3s ease;
+}
+.nav-item.is-on-dark,
+html.menu-open .burger {
+  color: var(--color-paper);
 }
 
 /* ---------- Hero ---------- */
@@ -157,10 +173,10 @@ html.is-ready .fade-up.on-ready,
   position: absolute;
   inset: 0;
   transform-origin: center;
+  /* Sin will-change fijo: el navegador promueve la capa solo mientras dura la transición. */
   transition:
     transform 2s var(--ease-expo),
     scale 0.6s var(--ease-expo);
-  will-change: transform;
 }
 .card--left {
   transform: rotate(12deg);
@@ -280,6 +296,24 @@ html.is-ready .card--right {
   width: min(100%, calc(var(--stage-h) * 3 / 4.12));
   aspect-ratio: 3 / 4.12;
   top: calc(50svh - var(--stage-h) / 2 + 24px);
+}
+/* Recorta la capa que entra desde abajo. La sombra vive acá (no en cada video) para no recortarla. */
+.stage-clip {
+  --radius: clamp(18px, 2vw, 28px);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 40px 80px -40px rgb(17 17 17 / 0.55);
+}
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.stage .video-frame--lg {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06) inset;
 }
 
 /* ---------- Menú mobile ---------- */

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 import Image from "next/image"
 import { useLenis } from "lenis/react"
 import { team } from "@/config/team"
-import { gsap, useGSAP } from "@/lib/gsap"
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { useI18n } from "@/dictionaries/provider"
 import MobileMenu from "./MobileMenu"
 
@@ -40,6 +40,8 @@ export default function Header() {
         html.classList.remove("is-loading")
         html.classList.add("is-ready")
         lenisRef.current?.start()
+        // Los videos del hero esperan a que termine la entrada (ver ProjectVideo).
+        window.dispatchEvent(new Event("intro-done"))
       }
       const dock = () => el.classList.replace("is-intro", "is-docked")
 
@@ -74,12 +76,41 @@ export default function Header() {
     { scope: root },
   )
 
-  const link = "hover:opacity-50 transition-opacity"
+  // Color del menú según lo que pasa por debajo (reemplaza mix-blend-difference, que obligaba a
+  // recomponer toda la página en cada frame de scroll). Las superficies oscuras se marcan con
+  // data-nav-dark; mientras cruzan la franja del menú, cada ítem (.nav-item) pasa a color papel solo
+  // si la superficie está justo debajo de él. Los rects se leen solo al entrar/salir, no por frame.
+  useGSAP(() => {
+    const items = Array.from(document.querySelectorAll<HTMLElement>(".nav-item"))
+    const over = new Set<Element>()
+    const sync = () => {
+      const zones = [...over].map((el) => el.getBoundingClientRect())
+      items.forEach((it) => {
+        const r = it.getBoundingClientRect()
+        const cx = r.left + r.width / 2
+        it.classList.toggle("is-on-dark", zones.some((z) => cx >= z.left && cx <= z.right))
+      })
+    }
+    gsap.utils.toArray<HTMLElement>(document.querySelectorAll("[data-nav-dark]")).forEach((el) => {
+      ScrollTrigger.create({
+        trigger: el,
+        start: "top 64px",
+        end: "bottom top",
+        onToggle: (st) => {
+          if (st.isActive) over.add(el)
+          else over.delete(el)
+          sync()
+        },
+      })
+    })
+  })
+
+  const link = "nav-item hover:opacity-50"
 
   return (
     <div ref={root}>
-      {/* mix-blend-difference: el menú se lee sobre fondos claros y oscuros */}
-      <nav className="fade-up on-ready fixed inset-x-0 top-0 z-50 flex items-start justify-between px-[clamp(16px,2.5vw,36px)] pt-7 font-display text-[clamp(1rem,1.4vw,1.35rem)] uppercase tracking-wide text-paper mix-blend-difference">
+      {/* Tinta sobre fondo claro; cada .nav-item pasa a papel sobre superficies oscuras (ver arriba) */}
+      <nav className="fade-up on-ready fixed inset-x-0 top-0 z-50 flex items-start justify-between px-[clamp(16px,2.5vw,36px)] pt-7 font-display text-[clamp(1rem,1.4vw,1.35rem)] uppercase tracking-wide">
         <div className="flex gap-6">
           <a href="#proyectos" className={`${link} hidden sm:inline`}>{dict.projects}</a>
           <a href="#servicios" className={`${link} hidden sm:inline`}>{dict.services}</a>
@@ -98,7 +129,6 @@ export default function Header() {
             <span className="duo-img">
               <Image src={m.photo} alt={m.name} fill priority sizes="(max-width: 768px) 50vw, 340px" className="object-cover" />
             </span>
-            <span className="duo-tint" style={{ background: m.tint }} />
           </span>
         ))}
       </a>

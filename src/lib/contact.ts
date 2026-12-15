@@ -20,6 +20,7 @@ export const destinos = [
   ...projectIds.map((id) => `whatsapp-proyecto-${id}` as const),
   "mail-contacto",
   "mail-menu",
+  "agendar",
 ] as const
 export type Destino = (typeof destinos)[number]
 

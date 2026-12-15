@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getDictionary, hasLocale } from "@/dictionaries"
+import { site } from "@/config/site"
 import { destinos, mailHref, whatsappHref, type Destino } from "@/lib/contact"
 import GoTo from "@/components/GoTo"
 
 export function generateStaticParams() {
-  return destinos.map((destino) => ({ destino }))
+  return destinos.filter((d) => d !== "agendar" || site.contact.booking).map((destino) => ({ destino }))
 }
 
 export const metadata: Metadata = { robots: { index: false, follow: false } }
@@ -18,7 +19,10 @@ export default async function Ir({ params }: PageProps<"/[lang]/ir/[destino]">) 
   const { contact, projects } = await getDictionary(lang)
 
   let url: string
-  if (destino.startsWith("mail-")) {
+  if (destino === "agendar") {
+    if (!site.contact.booking) notFound()
+    url = site.contact.booking
+  } else if (destino.startsWith("mail-")) {
     url = mailHref(contact.mailSubject)
   } else if (destino.startsWith("whatsapp-proyecto-")) {
     const id = destino.replace("whatsapp-proyecto-", "") as keyof typeof projects.items
@@ -34,7 +38,7 @@ export default async function Ir({ params }: PageProps<"/[lang]/ir/[destino]">) 
       replace={!isMail}
       home={`/${lang}`}
       texts={{
-        title: isMail ? contact.goMail : contact.goWhatsapp,
+        title: destino === "agendar" ? contact.goBooking : isMail ? contact.goMail : contact.goWhatsapp,
         fallback: contact.goFallback,
         back: contact.goBack,
       }}

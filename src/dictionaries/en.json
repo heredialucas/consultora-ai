@@ -124,7 +124,9 @@
     "goWhatsapp": "Opening WhatsApp…",
     "goMail": "Opening your email…",
     "goFallback": "If it doesn't open, tap here",
-    "goBack": "Back to the site"
+    "goBack": "Back to the site",
+    "book": "Book a call",
+    "goBooking": "Opening the calendar…"
   },
   "footer": {
     "rights": "All rights reserved."

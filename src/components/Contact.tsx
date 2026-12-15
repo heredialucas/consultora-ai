@@ -26,6 +26,17 @@ export default function Contact({ year }: { year: number }) {
               {dict.whatsapp}
             </a>
           )}
+          {site.contact.booking && (
+            <a
+              href={goHref(locale, "agendar")}
+              target="_blank"
+              rel="noopener"
+              onClick={() => track("booking_click", { ubicacion: "contacto" })}
+              className={btn}
+            >
+              {dict.book}
+            </a>
+          )}
           <a href={goHref(locale, "mail-contacto")} onClick={() => track("cta_email_click", { ubicacion: "contacto" })} className={btn}>
             {dict.email}
           </a>

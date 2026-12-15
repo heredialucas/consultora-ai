@@ -2,14 +2,15 @@
 
 import es from "@/dictionaries/es.json"
 import { leadPriority, leadQuestions, type LeadAnswers } from "@/config/leadForm"
+import { appendRow, sheetsConfigured } from "@/lib/sheets"
 
 export type LeadInput = LeadAnswers & { origen: string; idioma: string; trampa?: string }
 export type LeadResult = { ok: boolean; saved: boolean }
 
 const clip = (s: unknown, max: number) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, max)
 
-// Guarda el lead en la planilla "Nodo IA · Leads" a través de la Web App de Apps Script
-// (ver docs/leads-apps-script.gs). La URL vive solo en el servidor, en LEADS_WEBHOOK_URL.
+// Guarda el lead en la planilla "Nodo IA · Leads" con la API de Google Sheets y una cuenta de servicio
+// (ver src/lib/sheets.ts). Si esas variables faltan y está LEADS_WEBHOOK_URL, usa la Web App de Apps Script.
 // La persona termina en WhatsApp con el resumen: el nombre y el número llegan con el chat, así que acá
 // solo se guardan las respuestas para tener la cuenta y la prioridad. Sin la variable igual funciona, pero no se guarda.
 export async function saveLead(input: LeadInput): Promise<LeadResult> {
@@ -41,8 +42,23 @@ export async function saveLead(input: LeadInput): Promise<LeadResult> {
     Notas: input.idioma === "en" ? "Completó el formulario en inglés" : "",
   }
 
+  if (sheetsConfigured()) {
+    try {
+      await appendRow("Leads", row)
+      return { ok: true, saved: true }
+    } catch (err) {
+      // Queda en los logs de Vercel: "token 400" es la clave o el mail; "encabezados 403" es que la planilla
+      // no está compartida con la cuenta de servicio; "404" es el id de la planilla o el nombre de la pestaña.
+      console.warn("[leads] La planilla no guardó el lead", err instanceof Error ? err.message : err)
+      return { ok: true, saved: false }
+    }
+  }
+
   const url = process.env.LEADS_WEBHOOK_URL
-  if (!url) return { ok: true, saved: false }
+  if (!url) {
+    console.warn("[leads] Faltan las variables de la planilla: el lead no se guardó")
+    return { ok: true, saved: false }
+  }
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -52,12 +68,11 @@ export async function saveLead(input: LeadInput): Promise<LeadResult> {
     })
     const data = (await res.json().catch(() => null)) as { ok?: boolean } | null
     const saved = Boolean(res.ok && data?.ok)
-    // Si la Web App no está abierta a "Cualquier persona", Google responde con su página de inicio de sesión
-    // (no JSON) y la fila no se guarda. Este aviso queda en los logs de Vercel para verlo enseguida.
-    if (!saved) console.warn("[leads] La planilla no guardó el lead", { status: res.status, url: res.url.split("?")[0], json: data !== null })
+    // Si la Web App no está abierta a "Cualquier persona", Google responde con su página de inicio de sesión.
+    if (!saved) console.warn("[leads] La Web App no guardó el lead", { status: res.status, json: data !== null })
     return { ok: true, saved }
   } catch (err) {
-    console.warn("[leads] No se pudo llamar a la planilla", err instanceof Error ? err.message : err)
+    console.warn("[leads] No se pudo llamar a la Web App", err instanceof Error ? err.message : err)
     return { ok: true, saved: false }
   }
 }

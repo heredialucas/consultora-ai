@@ -62,7 +62,11 @@ Las opciones y los puntos están en `src/config/leadForm.ts`. La prioridad suma 
 
 Al enviar:
 - `saveLead` (`src/lib/leads.ts`) valida las respuestas y manda la fila a la Web App de Apps Script de la planilla
-  (`docs/leads-apps-script.gs`), cuya URL va en la variable `LEADS_WEBHOOK_URL` de Vercel. Sin esa variable no se guarda.
+  con la API de Google Sheets y una cuenta de servicio (`src/lib/sheets.ts`). Variables en Vercel:
+  `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY` y, si cambia la planilla, `LEADS_SHEET_ID`.
+  La planilla tiene que estar compartida con el mail de la cuenta de servicio como Editor.
+  Si faltan, usa la Web App de Apps Script de `LEADS_WEBHOOK_URL` (`docs/leads-apps-script.gs`).
+  Cuando una fila no se guarda queda un aviso `[leads]` en los logs de Vercel con el motivo.
 - La persona llega a `/[lang]/gracias`: cada visita ahí es un lead en Vercel Analytics, y tiene un botón para seguir por
   WhatsApp con el resumen de sus respuestas ya escrito (origen `web-formulario`).
 - Con GA4 activo también se envían `lead_start`, `lead_step` (paso, pregunta, respuesta) y `lead_submit` (prioridad),

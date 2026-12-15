@@ -3,6 +3,9 @@
 import { memo, useRef, useState } from "react"
 import { projects } from "@/config/projects"
 import { useI18n } from "@/dictionaries/provider"
+import { site } from "@/config/site"
+import { whatsappHref } from "@/lib/contact"
+import { track } from "@/lib/track"
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import ProjectVideo from "./ProjectVideo"
 import Reveal from "./Reveal"
@@ -16,7 +19,7 @@ const pad = (n: number) => String(n).padStart(2, "0")
 // la GPU, a diferencia de clip-path, que repintaba el video en cada frame.
 // Mobile: cada proyecto con su video, que se endereza y crece al entrar en pantalla.
 export default function ProjectDetails() {
-  const { projects: dict } = useI18n().dict
+  const { projects: dict, contact } = useI18n().dict
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
 
@@ -60,7 +63,7 @@ export default function ProjectDetails() {
   )
 
   return (
-    <section ref={root} id="proyectos" className="scroll-mt-10 px-[clamp(16px,4vw,56px)] pt-[clamp(80px,14vh,160px)] text-ink">
+    <section ref={root} id="proyectos" data-track-view="section" data-track-id="proyectos" className="scroll-mt-10 px-[clamp(16px,4vw,56px)] pt-[clamp(80px,14vh,160px)] text-ink">
       <Reveal className="mx-auto max-w-6xl text-center">
         <p className="fade-up font-display text-lg uppercase tracking-wide">✦ {dict.eyebrow}</p>
         <h2 className="fade-up mt-3 font-display text-[clamp(3.5rem,11vw,10rem)] uppercase leading-[0.82]" style={{ transitionDelay: "0.08s" }}>
@@ -93,21 +96,22 @@ export default function ProjectDetails() {
         </div>
 
         {/* Textos: componente memoizado, cambiar de proyecto activo no los re-renderiza */}
-        <ProjectTexts dict={dict} />
+        <ProjectTexts dict={dict} contact={contact} />
       </div>
     </section>
   )
 }
 
 type ProjectsDict = ReturnType<typeof useI18n>["dict"]["projects"]
+type ContactDict = ReturnType<typeof useI18n>["dict"]["contact"]
 
-const ProjectTexts = memo(function ProjectTexts({ dict }: { dict: ProjectsDict }) {
+const ProjectTexts = memo(function ProjectTexts({ dict, contact }: { dict: ProjectsDict; contact: ContactDict }) {
   return (
     <div>
       {ordered.map((p, i) => {
         const item = dict.items[p.id]
         return (
-          <article key={p.id} id={`proyecto-${p.id}`} className="proj relative flex scroll-mt-24 flex-col justify-center py-[clamp(56px,10vh,96px)] md:min-h-[100svh]">
+          <article key={p.id} id={`proyecto-${p.id}`} data-track-view="project" data-track-id={p.id} className="proj relative flex scroll-mt-24 flex-col justify-center py-[clamp(56px,10vh,96px)] md:min-h-[100svh]">
             <div className="proj-mobile-media mx-auto mb-10 aspect-[3/4.12] w-full max-w-[min(420px,86vw)] md:hidden">
               <ProjectVideo src={p.video} poster={p.poster} accent={p.accent} className="video-frame--lg" lazy />
             </div>
@@ -129,6 +133,19 @@ const ProjectTexts = memo(function ProjectTexts({ dict }: { dict: ProjectsDict }
                   </li>
                 ))}
               </ul>
+              {site.contact.whatsapp && (
+                <a
+                  href={whatsappHref(contact.waProject.replace("{project}", item.title), `web-proyecto-${p.id}`)}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() => track("cta_whatsapp_click", { ubicacion: "proyecto", proyecto: p.id })}
+                  className="fade-up mt-8 inline-flex items-center gap-3 rounded-full border border-ink/30 px-6 py-3 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-ink hover:text-paper"
+                  style={{ transitionDelay: `${0.18 + item.points.length * 0.06}s` }}
+                >
+                  <span aria-hidden className="size-2 rounded-full" style={{ background: p.accent }} />
+                  {contact.projectCta}
+                </a>
+              )}
             </Reveal>
           </article>
         )

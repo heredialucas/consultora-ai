@@ -116,7 +116,11 @@
     "title": "Let's talk",
     "lede": "Tell us what you want to automate and we'll propose the first step.",
     "email": "Email us",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "waMessage": "Hi, I found Nodo IA's website and I'd like to tell you what I want to automate.",
+    "waProject": "Hi, I found Nodo IA's website. I'm interested in the \"{project}\" project for my business.",
+    "projectCta": "I want this",
+    "mailSubject": "Website enquiry"
   },
   "footer": {
     "rights": "All rights reserved."

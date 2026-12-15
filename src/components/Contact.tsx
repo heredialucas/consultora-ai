@@ -4,9 +4,10 @@ import { site } from "@/config/site"
 import { useI18n } from "@/dictionaries/provider"
 import { goHref } from "@/lib/contact"
 import { track } from "@/lib/track"
+import LeadForm from "./LeadForm"
 
 export default function Contact({ year }: { year: number }) {
-  const { locale, dict: { contact: dict, footer } } = useI18n()
+  const { locale, dict: { contact: dict, footer, lead } } = useI18n()
   const btn = "rounded-full border border-ink/30 px-8 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-ink hover:text-paper"
 
   return (
@@ -14,7 +15,9 @@ export default function Contact({ year }: { year: number }) {
       <div className="mx-auto flex max-w-7xl flex-col items-center px-6 py-[clamp(96px,18vh,200px)] text-center">
         <h2 className="font-display text-[clamp(4rem,14vw,12rem)] uppercase leading-[0.85]">{dict.title}</h2>
         <p className="mt-6 max-w-lg text-lg text-ink/70">{dict.lede}</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <LeadForm />
+        <p className="mt-16 text-sm uppercase tracking-[0.2em] text-ink/60">{lead.or}</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-4">
           {site.contact.whatsapp && (
             <a
               href={goHref(locale, "whatsapp-contacto")}

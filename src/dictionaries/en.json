@@ -130,5 +130,64 @@
   },
   "footer": {
     "rights": "All rights reserved."
+  },
+  "lead": {
+    "open": "Tell us about your case in 1 minute",
+    "step": "Question {n} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Send",
+    "sending": "Sending…",
+    "error": "It couldn't be sent. Try again or message us on WhatsApp.",
+    "or": "Prefer to write to us directly?",
+    "questions": {
+      "rubro": {
+        "q": "What kind of business do you run?",
+        "options": {
+          "comercio": "Retail or shop",
+          "servicios": "Professional services",
+          "salud": "Health or beauty",
+          "gastronomia": "Food and hospitality",
+          "industria": "Manufacturing or distribution",
+          "otro": "Other"
+        }
+      },
+      "objetivo": {
+        "q": "What do you want to solve first?",
+        "options": {
+          "whatsapp": "Answering WhatsApp inquiries",
+          "ventas": "Selling more and following up clients",
+          "turnos": "Bookings and scheduling",
+          "admin": "Internal tasks and admin",
+          "nose": "I don't know yet"
+        }
+      },
+      "presupuesto": {
+        "q": "How much do you plan to invest?",
+        "options": {
+          "menos500": "Under USD 500",
+          "500a1500": "USD 500 to 1,500",
+          "1500a5000": "USD 1,500 to 5,000",
+          "mas5000": "Over USD 5,000",
+          "hablar": "I'd rather talk about it"
+        }
+      },
+      "plazo": {
+        "q": "When do you need it?",
+        "options": {
+          "ya": "As soon as possible",
+          "1a3meses": "In 1 to 3 months",
+          "averiguando": "Just exploring"
+        }
+      }
+    },
+    "contactQ": "How can we reach you?",
+    "name": "Your name",
+    "contact": "WhatsApp or email",
+    "privacy": "We only use it to get back to you.",
+    "thanksTitle": "Thank you!",
+    "thanksText": "We have your case. We'll write back within one business day. If you want to speed it up, send us a WhatsApp.",
+    "thanksWa": "Continue on WhatsApp",
+    "waSummary": "Hi, I'm {name}. I filled in the Nodo IA form: {rubro}, I want {objetivo}, budget {presupuesto}, {plazo}."
   }
 }

@@ -46,3 +46,24 @@ son de los planes pagos, por eso no se usan. GA4 queda opcional: solo se carga s
 | /es/ir/whatsapp-menu | WhatsApp del menú |
 | /es/ir/whatsapp-proyecto-<id> | "Quiero algo así" de cada proyecto |
 | /es/ir/mail-contacto, /es/ir/mail-menu | Mail |
+
+## Formulario de leads
+
+Está en la sección de contacto, arriba de los botones de WhatsApp y mail. Hace una pregunta a la vez:
+
+1. ¿Qué tipo de negocio tenés? (comercio, servicios, salud, gastronomía, industria, otro)
+2. ¿Qué querés resolver primero? (WhatsApp, ventas, turnos, tareas internas, no sé)
+3. ¿Cuánto pensás invertir? (menos de USD 500, 500 a 1.500, 1.500 a 5.000, más de 5.000, prefiero hablarlo)
+4. ¿Para cuándo lo necesitás? (lo antes posible, 1 a 3 meses, averiguando)
+5. Nombre y WhatsApp o mail.
+
+Las opciones y los puntos están en `src/config/leadForm.ts`. La prioridad suma presupuesto (1 a 4) y apuro (1 a 3):
+6 o más es **Alta**, 4 o 5 **Media**, menos **Baja**.
+
+Al enviar:
+- `saveLead` (`src/lib/leads.ts`) valida las respuestas y manda la fila a la Web App de Apps Script de la planilla
+  (`docs/leads-apps-script.gs`), cuya URL va en la variable `LEADS_WEBHOOK_URL` de Vercel. Sin esa variable no se guarda.
+- La persona llega a `/[lang]/gracias`: cada visita ahí es un lead en Vercel Analytics, y tiene un botón para seguir por
+  WhatsApp con el resumen de sus respuestas ya escrito (origen `web-formulario`).
+- Con GA4 activo también se envían `lead_start`, `lead_step` (paso, pregunta, respuesta) y `lead_submit` (prioridad),
+  para ver en qué pregunta abandonan.

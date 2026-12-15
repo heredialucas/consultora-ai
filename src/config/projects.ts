@@ -11,7 +11,7 @@ export type Project = {
 
 // Orden = posición en el abanico: izquierda, centro (destacado), derecha.
 export const projects: [Project, Project, Project] = [
-  { id: "dg-autopartes", video: "/videos/dg.mp4", poster: "/videos/dg.jpg", accent: "#00a3d9" },
-  { id: "whatsapp", video: "/videos/whatsapp.mp4", poster: "/videos/whatsapp.jpg", accent: "#25d366" },
-  { id: "nutri-app", video: "/videos/nutri.mp4", poster: "/videos/nutri.jpg", accent: "#8b6cff" },
+  { id: "dg-autopartes", video: "/videos/dg.mp4", poster: "/videos/dg.webp", accent: "#00a3d9" },
+  { id: "whatsapp", video: "/videos/whatsapp.mp4", poster: "/videos/whatsapp.webp", accent: "#25d366" },
+  { id: "nutri-app", video: "/videos/nutri.mp4", poster: "/videos/nutri.webp", accent: "#8b6cff" },
 ]

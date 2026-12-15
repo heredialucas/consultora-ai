@@ -3,7 +3,7 @@ export const site = {
   name: "Nodo IA",
   shortName: "NODO",
   // metadataBase, hreflang, sitemap y robots salen de acá.
-  domain: "alejorojas.com",
+  domain: "www.alejorojas.com",
   contact: {
     email: "hlucasdev@gmail.com",
     // Número en formato internacional sin "+" ni espacios (54 9 + característica + número). Vacío = se oculta el botón.

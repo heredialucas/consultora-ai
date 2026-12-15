@@ -130,5 +130,64 @@
   },
   "footer": {
     "rights": "Todos los derechos reservados."
+  },
+  "lead": {
+    "open": "Contanos tu caso en 1 minuto",
+    "step": "Pregunta {n} de {total}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "submit": "Enviar",
+    "sending": "Enviando…",
+    "error": "No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.",
+    "or": "¿Preferís escribirnos directo?",
+    "questions": {
+      "rubro": {
+        "q": "¿Qué tipo de negocio tenés?",
+        "options": {
+          "comercio": "Comercio o tienda",
+          "servicios": "Servicios profesionales",
+          "salud": "Salud o estética",
+          "gastronomia": "Gastronomía",
+          "industria": "Industria o distribución",
+          "otro": "Otro"
+        }
+      },
+      "objetivo": {
+        "q": "¿Qué querés resolver primero?",
+        "options": {
+          "whatsapp": "Responder consultas por WhatsApp",
+          "ventas": "Vender más y seguir clientes",
+          "turnos": "Turnos y agenda",
+          "admin": "Tareas internas y administración",
+          "nose": "Todavía no lo sé"
+        }
+      },
+      "presupuesto": {
+        "q": "¿Cuánto pensás invertir?",
+        "options": {
+          "menos500": "Menos de USD 500",
+          "500a1500": "USD 500 a 1.500",
+          "1500a5000": "USD 1.500 a 5.000",
+          "mas5000": "Más de USD 5.000",
+          "hablar": "Prefiero hablarlo"
+        }
+      },
+      "plazo": {
+        "q": "¿Para cuándo lo necesitás?",
+        "options": {
+          "ya": "Lo antes posible",
+          "1a3meses": "En 1 a 3 meses",
+          "averiguando": "Estoy averiguando"
+        }
+      }
+    },
+    "contactQ": "¿Cómo te contactamos?",
+    "name": "Tu nombre",
+    "contact": "WhatsApp o mail",
+    "privacy": "Solo lo usamos para responderte.",
+    "thanksTitle": "¡Gracias!",
+    "thanksText": "Ya tenemos tu caso. Te escribimos en menos de un día hábil. Si querés adelantarlo, mandanos un WhatsApp.",
+    "thanksWa": "Seguir por WhatsApp",
+    "waSummary": "Hola, soy {name}. Completé el formulario de la web de Nodo IA: {rubro}, quiero {objetivo}, presupuesto {presupuesto}, {plazo}."
   }
 }

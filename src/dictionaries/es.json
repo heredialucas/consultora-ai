@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "title": "Nodo IA — Consultora de inteligencia artificial",
+    "description": "Automatizaciones con IA y software a medida para que tu negocio venda y opere mejor."
+  },
+  "nav": {
+    "projects": "Proyectos",
+    "services": "Servicios",
+    "contact": "Contacto",
+    "switch": "EN",
+    "home": "Inicio"
+  },
+  "hero": {
+    "sideLeft": "Alejo\n& Lucas",
+    "sideRight": "Consultora\nde IA",
+    "titleTop": "Automatizamos",
+    "titleBottom": "lo que te frena"
+  },
+  "cursor": {
+    "view": "Ver"
+  },
+  "projects": {
+    "eyebrow": "Lo que ya construimos",
+    "title": "Proyectos",
+    "lede": "Tres soluciones reales. En el centro, la que estamos llevando a cada negocio.",
+    "inDevelopment": "En desarrollo",
+    "items": {
+      "dg-autopartes": {
+        "tag": "Automatización operativa",
+        "title": "DG Autopartes",
+        "summary": "Plataforma que automatiza la operación de venta de autopartes: del pedido a la entrega.",
+        "points": [
+          "Cotizador con bonificaciones controladas y vigencia automática",
+          "Stock en nave con trazabilidad de piezas",
+          "11 controles automáticos antes de cada entrega",
+          "Portal multi-empresa para talleres"
+        ]
+      },
+      "whatsapp": {
+        "tag": "Ventas por WhatsApp · Modular",
+        "title": "Vendé por WhatsApp en piloto automático",
+        "summary": "Una solución modular que conectamos a tu WhatsApp para responder, mostrar tu catálogo y cerrar ventas sin perder ningún mensaje.",
+        "points": [
+          "Respuestas con IA entrenada en tu negocio, 24/7",
+          "Catálogo, precios y stock dentro del chat",
+          "Toma de pedidos y link de pago",
+          "Derivación a una persona cuando hace falta",
+          "Módulos que se activan según tu operación"
+        ]
+      },
+      "nutri-app": {
+        "tag": "Solución a medida · IA",
+        "title": "Gestión nutricional integral",
+        "summary": "Sistema completo para un consultorio: reservas, historia clínica, planes con IA y portal del paciente.",
+        "points": [
+          "Reserva online de turnos según disponibilidad",
+          "Planes alimentarios y recetas generados con IA",
+          "Seguimiento semanal y evolución con gráficos",
+          "Recordatorios por WhatsApp y email",
+          "Portal privado para cada paciente"
+        ]
+      }
+    }
+  },
+  "manifesto": {
+    "eyebrow": "Por qué existimos",
+    "text": "Somos Alejo y Lucas. No vendemos herramientas: entendemos tu operación y construimos la solución exacta que la hace crecer. Automatizaciones con IA y software a medida, hechos para tu negocio y no al revés."
+  },
+  "services": {
+    "eyebrow": "Qué hacemos",
+    "title": "Servicios",
+    "items": [
+      {
+        "title": "Automatizaciones con IA",
+        "text": "Eliminamos tareas repetitivas conectando tus sistemas, datos y equipos.",
+        "tags": [
+          "Flujos entre sistemas",
+          "Carga de datos sin errores",
+          "Reportes automáticos"
+        ]
+      },
+      {
+        "title": "Agentes conversacionales",
+        "text": "Asistentes en WhatsApp y web que atienden, venden y derivan.",
+        "tags": [
+          "Atención 24/7",
+          "Ventas por chat",
+          "Derivación a humano"
+        ]
+      },
+      {
+        "title": "Software a medida",
+        "text": "Plataformas completas cuando lo estándar no alcanza.",
+        "tags": [
+          "Plataformas internas",
+          "Portales de clientes",
+          "Paneles de gestión"
+        ]
+      },
+      {
+        "title": "Integraciones y datos",
+        "text": "Unimos pagos, stock, CRM y reportes en un solo flujo.",
+        "tags": [
+          "Pagos y stock",
+          "CRM",
+          "Dashboards"
+        ]
+      }
+    ],
+    "lede": "Cuatro formas de poner la IA a trabajar en tu negocio."
+  },
+  "contact": {
+    "title": "¿Hablamos?",
+    "lede": "Contanos qué querés automatizar y te proponemos el primer paso.",
+    "email": "Escribinos",
+    "whatsapp": "WhatsApp"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
+  }
+}

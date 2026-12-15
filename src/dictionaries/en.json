@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "title": "Nodo IA — AI consultancy",
+    "description": "AI automation and custom software so your business sells and runs better."
+  },
+  "nav": {
+    "projects": "Projects",
+    "services": "Services",
+    "contact": "Contact",
+    "switch": "ES",
+    "home": "Home"
+  },
+  "hero": {
+    "sideLeft": "Alejo\n& Lucas",
+    "sideRight": "AI\nconsultancy",
+    "titleTop": "We automate",
+    "titleBottom": "what holds you back"
+  },
+  "cursor": {
+    "view": "View"
+  },
+  "projects": {
+    "eyebrow": "What we've built",
+    "title": "Projects",
+    "lede": "Three real solutions. In the center, the one we're bringing to every business.",
+    "inDevelopment": "In development",
+    "items": {
+      "dg-autopartes": {
+        "tag": "Operations automation",
+        "title": "DG Autopartes",
+        "summary": "A platform that automates an auto-parts sales operation, from order to delivery.",
+        "points": [
+          "Quoting with controlled discounts and automatic expiry",
+          "Warehouse stock with part traceability",
+          "11 automatic checks before every delivery",
+          "Multi-company portal for repair shops"
+        ]
+      },
+      "whatsapp": {
+        "tag": "WhatsApp sales · Modular",
+        "title": "Sell on WhatsApp on autopilot",
+        "summary": "A modular solution we connect to your WhatsApp to answer, show your catalog and close sales without missing a message.",
+        "points": [
+          "AI replies trained on your business, 24/7",
+          "Catalog, prices and stock inside the chat",
+          "Order taking and payment links",
+          "Hand-off to a person when needed",
+          "Modules you switch on as your operation needs them"
+        ]
+      },
+      "nutri-app": {
+        "tag": "Custom solution · AI",
+        "title": "End-to-end nutrition management",
+        "summary": "A complete system for a clinic: bookings, medical records, AI meal plans and a patient portal.",
+        "points": [
+          "Online booking based on availability",
+          "AI-generated meal plans and recipes",
+          "Weekly follow-ups and progress charts",
+          "WhatsApp and email reminders",
+          "Private portal for every patient"
+        ]
+      }
+    }
+  },
+  "manifesto": {
+    "eyebrow": "Why we exist",
+    "text": "We are Alejo and Lucas. We don't sell tools: we understand your operation and build the exact solution that makes it grow. AI automation and custom software, made for your business and not the other way around."
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Services",
+    "items": [
+      {
+        "title": "AI automation",
+        "text": "We remove repetitive work by connecting your systems, data and teams.",
+        "tags": [
+          "Cross-system workflows",
+          "Error-free data entry",
+          "Automatic reports"
+        ]
+      },
+      {
+        "title": "Conversational agents",
+        "text": "WhatsApp and web assistants that serve, sell and hand off.",
+        "tags": [
+          "24/7 support",
+          "Chat sales",
+          "Human hand-off"
+        ]
+      },
+      {
+        "title": "Custom software",
+        "text": "Full platforms when off-the-shelf isn't enough.",
+        "tags": [
+          "Internal platforms",
+          "Customer portals",
+          "Admin dashboards"
+        ]
+      },
+      {
+        "title": "Integrations & data",
+        "text": "We join payments, stock, CRM and reporting into one flow.",
+        "tags": [
+          "Payments & stock",
+          "CRM",
+          "Dashboards"
+        ]
+      }
+    ],
+    "lede": "Four ways to put AI to work in your business."
+  },
+  "contact": {
+    "title": "Let's talk",
+    "lede": "Tell us what you want to automate and we'll propose the first step.",
+    "email": "Email us",
+    "whatsapp": "WhatsApp"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}

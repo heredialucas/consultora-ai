@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# hyperframes (renders y artefactos locales)
+videos/*/renders/
+videos/*/.hyperframes/

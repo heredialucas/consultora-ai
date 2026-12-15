@@ -1,26 +1,323 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #111111;
+  --color-paper: #f4efe4;
+  --color-muted: #9a978f;
+  --font-display: var(--font-bebas), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  /* Curva de la referencia (expo-out) */
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.is-loading body {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* ---------- Revelado de líneas (hero) ---------- */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+}
+.reveal-line > span {
+  display: block;
+  transform: translate3d(0, 110%, 0);
+  transition: transform 1.6s var(--ease-expo);
+}
+html.is-ready .reveal-line > span {
+  transform: none;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity 1.2s var(--ease-expo),
+    transform 1.6s var(--ease-expo);
+}
+html.is-ready .on-ready .fade-up,
+html.is-ready .fade-up.on-ready,
+.is-inview .fade-up {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Pestaña con las dos fotos (intro → menú) ---------- */
+/* Un solo elemento fijo: en la intro ocupa toda la pantalla; al terminar queda como pestaña central.
+   GSAP interpola top/left/width/height/padding/gap entre ambos estados (ver Header.tsx). */
+.duo {
+  --photo-w: min(38vw, 340px);
+  --gap: clamp(8px, 1.2vw, 20px);
+  --tab-w: clamp(150px, 16vw, 240px);
+  --tab-h: clamp(64px, 6vw, 88px);
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  background: var(--color-ink);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .duo {
+    --photo-w: min(26vw, 340px);
+  }
+}
+.duo.is-intro {
+  inset: 0;
+  gap: var(--gap);
+  padding: calc((100svh - var(--photo-w) * 4 / 3) / 2) calc((100vw - 2 * var(--photo-w) - var(--gap)) / 2);
+}
+.duo.is-docked {
+  top: 0;
+  left: calc(50% - var(--tab-w) / 2);
+  width: var(--tab-w);
+  height: var(--tab-h);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 0 0 4px 4px;
+}
+.duo.is-docked.is-collapsed {
+  --tab-w: clamp(84px, 7vw, 108px);
+  --tab-h: clamp(44px, 4vw, 56px);
+}
+/* La transición de tamaño se activa recién después de la entrada para no pelear con GSAP. */
+.duo.is-settled {
+  transition:
+    width 0.9s var(--ease-expo),
+    height 0.9s var(--ease-expo),
+    left 0.9s var(--ease-expo);
+}
+.duo-photo {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+.duo-img {
+  position: absolute;
+  inset: 0;
+}
+.duo-img img {
+  object-position: 50% 25%;
+  filter: grayscale(1) contrast(1.2);
+}
+.duo-tint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Hero ---------- */
+.side-label {
+  white-space: pre-line;
+}
+
+/* ---------- Tarjetas en abanico (mecánica de la referencia) ---------- */
+.cards {
+  --card-w: clamp(118px, 17vw, 270px);
+  --spread: 70%;
+  position: relative;
+  width: var(--card-w);
+  aspect-ratio: 580 / 770;
+}
+@media (min-width: 768px) {
+  .cards {
+    --spread: 116%;
+  }
+}
+.card {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  transition:
+    transform 2s var(--ease-expo),
+    scale 0.6s var(--ease-expo);
+  will-change: transform;
+}
+.card--left {
+  transform: rotate(12deg);
+  z-index: 1;
+}
+.card--center {
+  transform: rotate(-30deg);
+  z-index: 3;
+}
+.card--right {
+  transform: rotate(-14deg);
+  z-index: 2;
+}
+html.is-ready .card--left {
+  transform: rotate(-14deg) translate3d(calc(var(--spread) * -1), 0, 0);
+}
+html.is-ready .card--center {
+  transform: rotate(0deg) scale(1.15);
+}
+html.is-ready .card--right {
+  transform: rotate(14deg) translate3d(var(--spread), 0, 0);
+}
+@media (pointer: fine) {
+  .card:hover {
+    scale: 1.1;
+  }
+}
+
+/* ---------- Marco de video (pantalla oscura + barra de progreso) ---------- */
+.video-frame {
+  --bezel: clamp(4px, 0.45vw, 7px);
+  --radius: clamp(10px, 1.2vw, 18px);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--bezel) var(--bezel) 0;
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06) inset,
+    0 0 0 1px rgb(17 17 17 / 0.12);
+}
+.video-frame--lg {
+  --bezel: clamp(7px, 0.8vw, 12px);
+  --radius: clamp(18px, 2vw, 28px);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06) inset,
+    0 40px 80px -40px rgb(17 17 17 / 0.55);
+}
+.video-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - var(--bezel));
+  background: var(--color-ink);
+}
+/* Pista fina + progreso del loop en el color del proyecto */
+.video-progress {
+  position: relative;
+  height: calc(var(--bezel) * 2.4);
+  margin: 0 calc(var(--bezel) * 1.5);
+  color: var(--color-paper);
+}
+.video-progress::before,
+.video-progress span {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+}
+.video-progress::before {
+  background: rgb(244 239 228 / 0.18);
+}
+.video-progress span {
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- Vitrina de proyectos (escritorio) ---------- */
+.stage {
+  --stage-h: min(72svh, 760px);
+  width: min(100%, calc(var(--stage-h) * 3 / 4.12));
+  aspect-ratio: 3 / 4.12;
+  top: calc(50svh - var(--stage-h) / 2 + 24px);
+}
+
+/* ---------- Cursor ---------- */
+.cursor {
+  display: none;
+}
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+  .cursor {
+    display: block;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  html[data-cursor-visible] .cursor {
+    opacity: 1;
+  }
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 1.5px var(--color-paper);
+}
+.cursor-bubble {
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+}
+/* Solo transform/opacity: lo compone la GPU */
+.cursor-bubble::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-ink);
+  transform: scale(0);
+  transition: transform 0.35s var(--ease-expo);
+}
+.cursor-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-paper);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+html[data-cursor="hover"] .cursor-bubble::before {
+  transform: scale(0.4);
+  opacity: 0.15;
+}
+html[data-cursor="label"] .cursor-bubble::before {
+  transform: scale(1);
+}
+html[data-cursor="label"] .cursor-label {
+  opacity: 1;
+}
+html[data-cursor="label"] .cursor-dot {
+  opacity: 0;
+}
+
+/* Cambio de idioma: crossfade corto */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* ---------- Accesibilidad ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

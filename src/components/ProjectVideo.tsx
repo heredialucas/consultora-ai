@@ -50,7 +50,7 @@ export default function ProjectVideo({ src, poster, active = true, accent, class
   useEffect(() => {
     const v = video.current!
     const b = bar.current
-    const introDone = () => !waitIntro || document.documentElement.classList.contains("is-ready")
+    const introDone = () => !waitIntro || document.documentElement.classList.contains("videos-on")
     sync.current = () => {
       if (!reducedMotion() && visible.current && activeRef.current && introDone()) v.play().catch(() => {})
       else v.pause()

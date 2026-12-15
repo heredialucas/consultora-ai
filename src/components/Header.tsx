@@ -8,6 +8,9 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { useI18n } from "@/dictionaries/provider"
 import MobileMenu from "./MobileMenu"
 
+// Marca en sessionStorage: la entrada larga se ve una sola vez por pestaña.
+const INTRO_SEEN = "nodo-intro"
+
 const PROPS = ["top", "left", "width", "height", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "columnGap", "borderBottomLeftRadius", "borderBottomRightRadius"] as const
 
 function read(el: HTMLElement) {
@@ -36,26 +39,34 @@ export default function Header() {
     () => {
       const html = document.documentElement
       const el = panel.current!
-      const finish = () => {
+      const finish = (videoDelay: number) => {
         html.classList.remove("is-loading")
         html.classList.add("is-ready")
         lenisRef.current?.start()
-        // Los videos del hero esperan a que termine la entrada (ver ProjectVideo).
-        window.dispatchEvent(new Event("intro-done"))
+        sessionStorage.setItem(INTRO_SEEN, "1")
+        // Los videos del hero arrancan cuando las tarjetas ya se abrieron: decodificar 3 videos
+        // mientras se mueven las tarjetas era lo que trababa el inicio (ver ProjectVideo).
+        window.setTimeout(() => {
+          html.classList.add("videos-on")
+          window.dispatchEvent(new Event("intro-done"))
+        }, videoDelay)
       }
       const dock = () => el.classList.replace("is-intro", "is-docked")
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Sin animación de entrada si la persona prefiere menos movimiento o si ya la vio en esta pestaña
+      // (por ejemplo al volver desde la página de gracias o desde WhatsApp).
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem(INTRO_SEEN)) {
         dock()
         el.classList.add("is-settled")
-        finish()
+        finish(700)
         return
       }
 
       gsap
-        .timeline({ delay: 0.2 })
-        .from(".duo-photo", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.3, ease: "expo.out", stagger: 0.15 })
-        .from(".duo-img", { scale: 1.35, duration: 1.8, ease: "expo.out", stagger: 0.15 }, "<")
+        // Entrada corta (~1,5 s hasta poder scrollear): antes eran ~3,5 s con el scroll bloqueado.
+        .timeline({ delay: 0.05 })
+        .from(".duo-photo", { clipPath: "inset(100% 0% 0% 0%)", duration: 0.8, ease: "expo.out", stagger: 0.1 })
+        .from(".duo-img", { scale: 1.25, duration: 1.1, ease: "expo.out", stagger: 0.1 }, "<")
         .add(() => {
           // Medimos los dos estados con CSS y GSAP interpola entre ellos.
           const from = read(el)
@@ -63,15 +74,15 @@ export default function Header() {
           const to = read(el)
           gsap.fromTo(el, from, {
             ...to,
-            duration: 1.4,
+            duration: 0.9,
             ease: "expo.inOut",
             onComplete: () => {
               gsap.set(el, { clearProps: PROPS.join(",") })
               el.classList.add("is-settled")
             },
           })
-          gsap.delayedCall(0.9, finish)
-        }, "+=0.4")
+          gsap.delayedCall(0.45, () => finish(1100))
+        }, "+=0.1")
     },
     { scope: root },
   )

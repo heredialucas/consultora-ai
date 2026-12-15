@@ -94,7 +94,6 @@ export default function MobileMenu() {
                 {contact.whatsapp}
               </a>
             )}
-            <a href={goHref(locale, "mail-menu")} onClick={() => track("cta_email_click", { ubicacion: "menu" })} className="mt-1 block text-sm underline-offset-4 hover:underline">{site.contact.email}</a>
           </div>
         </div>
       </div>

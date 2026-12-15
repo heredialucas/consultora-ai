@@ -1,7 +1,8 @@
-// Marca provisoria: cambiar acá nombre, dominio y contacto antes de publicar.
+// Marca, dominio y contacto. El logo y los íconos están en public/brand y src/app (icon.svg, apple-icon.png, favicon.ico).
 export const site = {
-  name: "Nodo IA",
-  shortName: "NODO",
+  name: "Alejo & Lucas",
+  shortName: "A&L",
+  tagline: { es: "Consultora de IA", en: "AI consultancy" },
   // metadataBase, hreflang, sitemap y robots salen de acá.
   domain: "www.alejorojas.com",
   contact: {

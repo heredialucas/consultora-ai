@@ -33,8 +33,9 @@ export default function Contact({ year }: { year: number }) {
         <p className="mt-16 text-sm uppercase tracking-[0.2em] text-ink/60">{mail.title}</p>
         <MailForm />
       </div>
-      <div className="flex justify-between border-t border-ink/10 px-[clamp(16px,4vw,56px)] py-6 text-xs uppercase tracking-[0.2em] text-ink/60">
-        <span>{site.name}</span>
+      <div className="flex items-center justify-between border-t border-ink/10 px-[clamp(16px,4vw,56px)] py-6 text-xs uppercase tracking-[0.2em] text-ink/60">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/logo-ink.svg" alt={site.name} width={110} height={16} className="h-4 w-auto opacity-80" />
         <span>© {year} — {footer.rights}</span>
       </div>
     </footer>

@@ -1,7 +1,7 @@
 import "server-only"
 import { createSign } from "node:crypto"
 
-// Escribe filas en la planilla "Nodo IA · Leads" con la API de Google Sheets y una cuenta de servicio.
+// Escribe filas en la planilla de leads ("Nodo IA · Leads" en Drive) con la API de Google Sheets y una cuenta de servicio.
 // Variables en Vercel (solo servidor):
 //   GOOGLE_SERVICE_ACCOUNT_EMAIL  el mail de la cuenta de servicio (…@….iam.gserviceaccount.com)
 //   GOOGLE_PRIVATE_KEY            la private_key del JSON de la cuenta, con sus saltos de línea

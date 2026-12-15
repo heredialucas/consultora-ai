@@ -28,7 +28,7 @@ export async function sendMail(input: MailInput): Promise<MailResult> {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM || "Nodo IA <onboarding@resend.dev>",
+        from: process.env.CONTACT_FROM || "Alejo & Lucas <onboarding@resend.dev>",
         to: [process.env.CONTACT_TO || site.contact.email],
         reply_to: email,
         subject: `Nuevo mensaje de la web: ${nombre}`,

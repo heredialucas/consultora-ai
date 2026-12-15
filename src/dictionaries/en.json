@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Nodo IA — AI consultancy",
+    "title": "Alejo & Lucas — AI consultancy",
     "description": "AI automation and custom software so your business sells and runs better."
   },
   "nav": {
@@ -117,8 +117,8 @@
     "lede": "Tell us what you want to automate and we'll propose the first step.",
     "email": "Email us",
     "whatsapp": "WhatsApp",
-    "waMessage": "Hi Nodo IA team,\nI'm writing from your website. I'd like to tell you what I want to automate in my business and see how you can help.",
-    "waProject": "Hi Nodo IA team,\nI saw the *{project}* project on your website and I'm interested in something similar for my business. Can we talk?",
+    "waMessage": "Hi Alejo and Lucas,\nI'm writing from your website. I'd like to tell you what I want to automate in my business and see how you can help.",
+    "waProject": "Hi Alejo and Lucas,\nI saw the *{project}* project on your website and I'm interested in something similar for my business. Can we talk?",
     "projectCta": "I want this",
     "mailSubject": "Website enquiry",
     "goWhatsapp": "Opening WhatsApp…",
@@ -184,7 +184,7 @@
     "thanksTitle": "Thank you!",
     "thanksText": "If WhatsApp didn't open, tap the button: the message already has your answers.",
     "thanksWa": "Open WhatsApp",
-    "waSummary": "Hi Nodo IA team,\nI filled out the form on your website and I'd like a proposal for my business.\n\n*Industry:* {rubro}\n*I want to solve:* {objetivo}\n*Budget:* {presupuesto}\n*Timing:* {plazo}\n\nWhen can we set up a call?",
+    "waSummary": "Hi Alejo and Lucas,\nI filled out the form on your website and I'd like a proposal for my business.\n\n*Industry:* {rubro}\n*I want to solve:* {objetivo}\n*Budget:* {presupuesto}\n*Timing:* {plazo}\n\nWhen can we set up a call?",
     "sendQ": "Done. Send this to us on WhatsApp",
     "sendText": "WhatsApp opens with your answers already written. Just send the message and we'll reply."
   },

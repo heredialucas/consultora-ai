@@ -3,6 +3,7 @@
 import es from "@/dictionaries/es.json"
 import { leadPriority, leadQuestions, type LeadAnswers } from "@/config/leadForm"
 import { appendRow, sheetsConfigured } from "@/lib/sheets"
+import { sendServerEvent } from "@/lib/ga-server"
 
 export type LeadInput = LeadAnswers & { origen: string; idioma: string; trampa?: string }
 export type LeadResult = { ok: boolean; saved: boolean }
@@ -41,6 +42,16 @@ export async function saveLead(input: LeadInput): Promise<LeadResult> {
     Estado: "Nuevo",
     Notas: input.idioma === "en" ? "Completó el formulario en inglés" : "",
   }
+
+  // Conversión principal en GA4: se manda desde acá y no desde el navegador, así cuenta todos los leads
+  // (también los de navegadores que bloquean Analytics). Ver docs/medicion.md.
+  await sendServerEvent("generate_lead", {
+    metodo: "formulario_whatsapp",
+    prioridad: row.Prioridad,
+    rubro: answers.rubro,
+    objetivo: answers.objetivo,
+    idioma: input.idioma === "en" ? "en" : "es",
+  })
 
   if (sheetsConfigured()) {
     try {

@@ -76,7 +76,8 @@ Al enviar:
 
 - Las 4 preguntas ya no piden nombre ni contacto. El último paso abre WhatsApp con las respuestas escritas
   (`ref web-formulario`) y guarda la fila en la planilla con Contacto "Por WhatsApp (ver chat)".
-- `/[lang]/gracias` sigue contando cada lead como conversión.
+- `/[lang]/gracias` no sirve como conversión: en el celular WhatsApp suele abrirse en la misma pestaña y la persona
+  nunca llega a esa página. La conversión es `generate_lead` (ver abajo).
 - Se quitaron los botones "Agendar una llamada" y "Escribinos". El de WhatsApp es verde.
 
 ## Formulario de mail (Resend)
@@ -103,3 +104,15 @@ Al enviar:
 - Proyecto `ztmeg0upf5`, en `site.analytics.clarity` (se puede pisar con `NEXT_PUBLIC_CLARITY_ID`).
 - Se carga una vez por página con `next/script` (`afterInteractive`), así no frena la carga.
 - Sirve para ver mapas de calor, hasta dónde bajan y grabaciones de sesiones en clarity.microsoft.com. Los datos tardan unas 2 horas en aparecer.
+
+## Conversión principal: `generate_lead` (desde el servidor)
+
+- Cada lead que pasa por `saveLead` manda `generate_lead` a GA4 desde el servidor (`src/lib/ga-server.ts`, Measurement
+  Protocol) con `metodo`, `prioridad`, `rubro`, `objetivo` e `idioma`. Así cuenta también a quien bloquea Analytics
+  en su navegador (bloqueadores, navegadores con privacidad estricta). Si la persona tiene la cookie `_ga`, el evento
+  se suma a su visita y se ve de qué fuente vino.
+- Necesita `GA4_API_SECRET` en Vercel: GA4 → Administrar → Flujos de datos → el flujo web → Secretos de la API del
+  Measurement Protocol → Crear. Sin la variable no se manda nada.
+- En GA4 marcar `generate_lead` como evento clave (Administrar → Eventos clave). `lead_submit` queda para el embudo
+  del navegador, junto con `lead_start` y `lead_step`.
+- Cada evento de `track()` también va a Clarity como evento, para filtrar grabaciones (por ejemplo `lead_submit`).

@@ -13,7 +13,7 @@ export const mailHref = (subject: string) =>
 // Los botones de contacto pasan por /[lang]/ir/[destino]. Esa página cuenta como una visita en
 // Vercel Web Analytics (gratis en Hobby) y enseguida abre WhatsApp o el mail. Así cada click
 // queda medido por botón sin GA4 ni eventos pagos.
-export const projectIds = ["dg-autopartes", "whatsapp", "nutri-app"] as const
+export const projectIds = ["dg-autopartes", "whatsapp", "instagram", "nutri-app"] as const
 export const destinos = [
   "whatsapp-contacto",
   "whatsapp-menu",

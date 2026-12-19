@@ -10,7 +10,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import ProjectVideo from "./ProjectVideo"
 import Reveal from "./Reveal"
 
-const ordered = [projects[1], projects[0], projects[2]] // el destacado (WhatsApp) primero
+const ordered = [projects[1], projects[2], projects[0], projects[3]] // los destacados (WhatsApp, Instagram) primero
 const pad = (n: number) => String(n).padStart(2, "0")
 
 // Escritorio: vitrina sticky. El video queda fijo a la izquierda y cada proyecto entra con una

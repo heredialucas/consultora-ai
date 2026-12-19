@@ -2,9 +2,9 @@ import { projects } from "@/config/projects"
 import type { Dictionary } from "@/dictionaries"
 import ProjectVideo from "./ProjectVideo"
 
-const positions = ["card--left", "card--center", "card--right"] as const
+const positions = ["card--left", "card--center-a", "card--center-b", "card--right"] as const
 
-// Pila de 3 tarjetas giradas que se abre en abanico cuando termina la entrada (html.is-ready).
+// Pila de 4 tarjetas giradas que se abre en abanico cuando termina la entrada (html.is-ready).
 // El título y el badge ya están en la portada del video; el texto queda para lectores de pantalla.
 export default function ProjectCards({ dict, cursor }: { dict: Dictionary["projects"]; cursor: string }) {
   return (

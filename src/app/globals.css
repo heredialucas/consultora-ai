@@ -155,18 +155,19 @@ html.menu-open .burger {
 /* Ancho de tarjeta limitado también por el alto del escenario (cqh): el abanico
    (central escalada 1.15 + laterales giradas, con sus esquinas) mide ~1.85 anchos de alto. */
 .cards {
-  --card-w: min(26vw, 270px, 100cqh / 1.9);
+  /* 4 tarjetas: más angostas que con 3 para que el abanico entre en pantalla */
+  --card-w: min(22vw, 250px, 100cqh / 1.9);
   /* las laterales giran y se desplazan sobre su eje inclinado, así que bajan ~0.28 anchos:
      se sube el grupo la mitad para que quede centrado */
   top: calc(var(--card-w) * -0.14);
-  --spread: 70%;
+  --spread: 56%;
   position: relative;
   width: var(--card-w);
   aspect-ratio: 580 / 770;
 }
 @media (min-width: 768px) {
   .cards {
-    --spread: 116%;
+    --spread: 92%;
   }
 }
 .card {
@@ -182,37 +183,45 @@ html.menu-open .burger {
   transform: rotate(12deg);
   z-index: 1;
 }
-.card--center {
+.card--center-a {
   transform: rotate(-30deg);
   z-index: 3;
+}
+.card--center-b {
+  transform: rotate(-20deg);
+  z-index: 4;
 }
 .card--right {
   transform: rotate(-14deg);
   z-index: 2;
 }
+/* Las dos del centro (WhatsApp e Instagram) son las destacadas: escala 1.12 */
 html.is-ready .card--left {
-  transform: rotate(-14deg) translate3d(calc(var(--spread) * -1), 0, 0);
+  transform: rotate(-16deg) translate3d(calc(var(--spread) * -1.55), 0, 0);
 }
-html.is-ready .card--center {
-  transform: rotate(0deg) scale(1.15);
+html.is-ready .card--center-a {
+  transform: rotate(-5deg) translate3d(calc(var(--spread) * -0.5), 0, 0) scale(1.12);
+}
+html.is-ready .card--center-b {
+  transform: rotate(5deg) translate3d(calc(var(--spread) * 0.5), 0, 0) scale(1.12);
 }
 html.is-ready .card--right {
-  transform: rotate(14deg) translate3d(var(--spread), 0, 0);
+  transform: rotate(16deg) translate3d(calc(var(--spread) * 1.55), 0, 0);
 }
 @media (pointer: fine) {
   .card:hover {
-    scale: 1.1;
+    scale: 1.08;
   }
 }
 
-/* Mobile: en vez del abanico, cascada vertical para que se lean las tres.
-   WhatsApp arriba (al frente), DG al medio a la izquierda, nutri abajo a la derecha. */
+/* Mobile: en vez del abanico, cascada vertical para que se lean las cuatro.
+   WhatsApp arriba (al frente), Instagram debajo a la izquierda, DG y nutri más abajo. */
 @media (max-width: 767px) {
   .cards {
-    /* la cascada mide ~3.2 anchos de alto (3 tarjetas solapadas + giro) */
-    --card-w: min(50vw, 230px, 100cqh / 3.2);
+    /* la cascada mide ~4.2 anchos de alto (4 tarjetas solapadas + giro) */
+    --card-w: min(44vw, 200px, 100cqh / 4.2);
     top: 0;
-    --step: 0.64;
+    --step: 0.96;
     /* reserva el alto que ocupan la tarjeta de arriba y la de abajo */
     margin-block: calc(var(--card-w) * 770 / 580 * var(--step));
   }
@@ -222,14 +231,17 @@ html.is-ready .card--right {
   .card--right {
     z-index: 1;
   }
-  html.is-ready .card--center {
-    transform: translate3d(22%, -64%, 0) rotate(3deg);
+  html.is-ready .card--center-a {
+    transform: translate3d(20%, -96%, 0) rotate(3deg);
+  }
+  html.is-ready .card--center-b {
+    transform: translate3d(-26%, -32%, 0) rotate(-5deg);
   }
   html.is-ready .card--left {
-    transform: translate3d(-30%, 0, 0) rotate(-6deg);
+    transform: translate3d(24%, 32%, 0) rotate(4deg);
   }
   html.is-ready .card--right {
-    transform: translate3d(26%, 64%, 0) rotate(5deg);
+    transform: translate3d(-20%, 96%, 0) rotate(-3deg);
   }
 }
 

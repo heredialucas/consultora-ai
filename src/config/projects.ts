@@ -1,4 +1,4 @@
-export type ProjectId = "dg-autopartes" | "whatsapp" | "nutri-app"
+export type ProjectId = "dg-autopartes" | "whatsapp" | "instagram" | "nutri-app"
 
 export type Project = {
   id: ProjectId
@@ -9,9 +9,10 @@ export type Project = {
   accent: string
 }
 
-// Orden = posición en el abanico: izquierda, centro (destacado), derecha.
-export const projects: [Project, Project, Project] = [
+// Orden = posición en el abanico: izquierda, dos centrales destacadas (WhatsApp e Instagram), derecha.
+export const projects: [Project, Project, Project, Project] = [
   { id: "dg-autopartes", video: "/videos/dg.mp4", poster: "/videos/dg.webp", accent: "#00a3d9" },
   { id: "whatsapp", video: "/videos/whatsapp.mp4", poster: "/videos/whatsapp.webp", accent: "#25d366" },
+  { id: "instagram", video: "/videos/instagram.mp4", poster: "/videos/instagram.webp", accent: "#e1306c" },
   { id: "nutri-app", video: "/videos/nutri.mp4", poster: "/videos/nutri.webp", accent: "#8b6cff" },
 ]

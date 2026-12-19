@@ -26,7 +26,7 @@
   "projects": {
     "eyebrow": "What we've built",
     "title": "Projects",
-    "lede": "Three real solutions, up and running for your business.",
+    "lede": "Four real solutions, up and running for your business.",
     "items": {
       "dg-autopartes": {
         "tag": "Operations automation",
@@ -49,6 +49,18 @@
           "Order taking and payment links",
           "Hand-off to a person when needed",
           "Modules you switch on as your operation needs them"
+        ]
+      },
+      "instagram": {
+        "tag": "Instagram sales · Modular",
+        "title": "Run your Instagram DMs on autopilot",
+        "summary": "The same sales assistant, now inside your Instagram direct messages: it answers, shows your catalog and takes orders so no customer slips away.",
+        "points": [
+          "AI trained on your business, 24/7",
+          "Catalog and prices inside the chat",
+          "Order taking with a summary to confirm",
+          "Hand-off to a person when needed",
+          "Dashboard with login, roles and metrics for your team"
         ]
       },
       "nutri-app": {
@@ -197,5 +209,67 @@
     "sending": "Sending…",
     "ok": "Done! We'll reply by email within one business day.",
     "error": "It couldn't be sent. Try again or message us on WhatsApp."
+  },
+  "demo": {
+    "eyebrow": "Try it yourself",
+    "title": "Live demo",
+    "lede": "A simulated conversation: tap the replies and watch how it answers and takes the order, on Instagram or WhatsApp.",
+    "note": "Simulated demo with a fictional business and data.",
+    "reset": "Restart",
+    "next": "Your turn, pick what to write",
+    "done": "Order taken. You can restart the demo.",
+    "channels": {
+      "instagram": "Instagram",
+      "whatsapp": "WhatsApp"
+    },
+    "business": "Casa Aurora",
+    "status": "Replies instantly",
+    "typing": "typing…",
+    "bot": "Assistant",
+    "menuTitle": "Today's menu",
+    "menu": [
+      {
+        "name": "Lavender candle",
+        "price": "$12,500"
+      },
+      {
+        "name": "Vanilla candle",
+        "price": "$11,800"
+      },
+      {
+        "name": "Citrus candle",
+        "price": "$11,800"
+      }
+    ],
+    "summaryTitle": "Your order",
+    "summaryLines": [
+      "2 × Lavender candle",
+      "Pickup at the store"
+    ],
+    "summaryTotal": "Total $25,000",
+    "steps": [
+      {
+        "chip": "What do you have?",
+        "reply": "Hi! Here's what we have today:",
+        "card": "menu"
+      },
+      {
+        "chip": "I'd like 2 lavender candles",
+        "reply": "Sure, 2 lavender. Whose name should I put it under?"
+      },
+      {
+        "chip": "Under Sofi",
+        "reply": "Thanks, Sofi. Pickup or delivery?"
+      },
+      {
+        "chip": "Pickup",
+        "reply": "Perfect. Here's the summary to confirm:",
+        "card": "summary"
+      },
+      {
+        "chip": "Confirm",
+        "reply": "Done! Your order is registered. We'll message you here to arrange pickup."
+      }
+    ]
   }
 }

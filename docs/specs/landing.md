@@ -35,6 +35,8 @@ imágenes y marca propios. No se copia código, imágenes, logo ni texto de la r
 - Abanico: separación `--spread` 116 % en escritorio (mobile sigue en 70 %).
 - Fotos reales de Alejo y Lucas (desde el Escritorio, 900 px, sin metadatos): originales en `assets/team/`, versión con duotono en `public/team/<id>-duo.jpg` (nombre nuevo para no chocar con la caché del optimizador de imágenes).
 
+- Instagram como segunda estrella (2026-12-19): cuarto proyecto `instagram` (acento #e1306c), abanico de 4 con WhatsApp e Instagram al centro (escala 1.12) y cascada de 4 en mobile; video `videos/instagram/` (negocio ficticio "Casa Aurora"); vitrina de 4 proyectos (WhatsApp, Instagram, DG, nutri). Sección `LiveDemo` (`#demo`): chat simulado con guion en el diccionario, selector Instagram/WhatsApp, sin IA ni servidor, datos ficticios.
+
 ## Criterios de aceptación
 - El hero ocupa exactamente una pantalla (`h-svh`): el título "Automatizamos lo que te frena" se lee entero sin scrollear en cualquier dispositivo (probado 320×568 a 2560×1440, incluido celular horizontal). Las tarjetas se dimensionan por el alto libre (`container-type: size` + `cqh`) y nunca tapan el título.
 - `pnpm build` y `pnpm lint` sin errores; `/` redirige a `/es` o `/en` según el navegador.

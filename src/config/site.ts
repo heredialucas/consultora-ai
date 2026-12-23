@@ -22,6 +22,9 @@ export const site = {
     // sin configurar nada en Tag Manager. Si en cambio ponen la etiqueta de GA4 dentro de Tag Manager, dejarlo vacío
     // para no contar todo dos veces.
     ga4: "G-LVLWE7C5R9",
+    // ID del píxel de Meta (solo números), para medir visitas y leads de anuncios de Facebook e Instagram.
+    // Vacío = no se carga. Una variable de Vercel (NEXT_PUBLIC_META_PIXEL_ID) lo puede pisar.
+    metaPixel: "",
   },
 } as const
 

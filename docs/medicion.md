@@ -116,3 +116,9 @@ Al enviar:
 - En GA4 marcar `generate_lead` como evento clave (Administrar → Eventos clave). `lead_submit` queda para el embudo
   del navegador, junto con `lead_start` y `lead_step`.
 - Cada evento de `track()` también va a Clarity como evento, para filtrar grabaciones (por ejemplo `lead_submit`).
+
+## Píxel de Meta (opcional)
+
+- Se carga solo si hay un ID en `site.analytics.metaPixel` o en `NEXT_PUBLIC_META_PIXEL_ID`. Cuenta `PageView` al entrar,
+  `Lead` cuando alguien manda el formulario y `Contact` en los clicks a WhatsApp y el formulario de mail.
+- El ID está en el Administrador de eventos de Meta, en el portfolio comercial donde está el píxel.

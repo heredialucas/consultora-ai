@@ -5,6 +5,7 @@ import Header from "@/components/Header"
 import Hero from "@/components/Hero"
 import Manifesto from "@/components/Manifesto"
 import ProjectDetails from "@/components/ProjectDetails"
+import LiveDemo from "@/components/LiveDemo"
 import Services from "@/components/Services"
 import Contact from "@/components/Contact"
 import Reveals from "@/components/Reveals"
@@ -28,6 +29,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Hero />
         <Manifesto />
         <ProjectDetails />
+        <LiveDemo />
         <Services />
       </main>
       <Contact year={year} />

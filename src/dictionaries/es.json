@@ -26,7 +26,7 @@
   "projects": {
     "eyebrow": "Lo que ya construimos",
     "title": "Proyectos",
-    "lede": "Tres soluciones reales, funcionando y listas para tu negocio.",
+    "lede": "Cuatro soluciones reales, funcionando y listas para tu negocio.",
     "items": {
       "dg-autopartes": {
         "tag": "Automatización operativa",
@@ -49,6 +49,18 @@
           "Toma de pedidos y link de pago",
           "Derivación a una persona cuando hace falta",
           "Módulos que se activan según tu operación"
+        ]
+      },
+      "instagram": {
+        "tag": "Ventas por Instagram · Modular",
+        "title": "Atendé tus DMs de Instagram en piloto automático",
+        "summary": "El mismo asistente de ventas, ahora en los mensajes directos de tu Instagram: responde, muestra tu catálogo y toma pedidos sin que se te escape ningún cliente.",
+        "points": [
+          "Respuestas con IA entrenada en tu negocio, 24/7",
+          "Catálogo y precios dentro del chat",
+          "Toma de pedidos con resumen para confirmar",
+          "Derivación a una persona cuando hace falta",
+          "Panel con login, roles y métricas para tu equipo"
         ]
       },
       "nutri-app": {
@@ -197,5 +209,67 @@
     "sending": "Enviando…",
     "ok": "¡Listo! Te respondemos por mail en menos de un día hábil.",
     "error": "No se pudo enviar. Probá de nuevo o escribinos por WhatsApp."
+  },
+  "demo": {
+    "eyebrow": "Probalo vos",
+    "title": "Demo en vivo",
+    "lede": "Una conversación simulada: tocá las respuestas y mirá cómo atiende y toma el pedido, en Instagram o en WhatsApp.",
+    "note": "Demo simulada con negocio y datos ficticios.",
+    "reset": "Reiniciar",
+    "next": "Tu turno, elegí qué escribir",
+    "done": "Pedido tomado. Podés reiniciar la demo.",
+    "channels": {
+      "instagram": "Instagram",
+      "whatsapp": "WhatsApp"
+    },
+    "business": "Casa Aurora",
+    "status": "Responde al instante",
+    "typing": "escribiendo…",
+    "bot": "Asistente",
+    "menuTitle": "Menú de hoy",
+    "menu": [
+      {
+        "name": "Vela de lavanda",
+        "price": "$12.500"
+      },
+      {
+        "name": "Vela de vainilla",
+        "price": "$11.800"
+      },
+      {
+        "name": "Vela cítrica",
+        "price": "$11.800"
+      }
+    ],
+    "summaryTitle": "Tu pedido",
+    "summaryLines": [
+      "2 × Vela de lavanda",
+      "Retiro en el local"
+    ],
+    "summaryTotal": "Total $25.000",
+    "steps": [
+      {
+        "chip": "¿Qué tienen?",
+        "reply": "¡Hola! Mirá lo que tenemos hoy:",
+        "card": "menu"
+      },
+      {
+        "chip": "Quiero 2 velas de lavanda",
+        "reply": "Dale, 2 de lavanda. ¿A nombre de quién?"
+      },
+      {
+        "chip": "A nombre de Sofi",
+        "reply": "Gracias, Sofi. ¿Lo retirás o va con envío?"
+      },
+      {
+        "chip": "Lo retiro",
+        "reply": "Perfecto. Te dejo el resumen para confirmar:",
+        "card": "summary"
+      },
+      {
+        "chip": "Confirmo",
+        "reply": "¡Listo! Tu pedido quedó registrado. Te escribimos por acá para coordinar el retiro."
+      }
+    ]
   }
 }
